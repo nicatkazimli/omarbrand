@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream-light: #FAF8F5;
+    --bg-cream-warm: #F2EBE0;
+    --gold-primary: #B89352;
+    --gold-light: #D4B475;
+    --ink-dark: #1A1715;
+  }
+
+  body {
+    background-color: #FAF8F5;
+    color: #1A1715;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Qızılı parıltı effekti */
+.gold-shimmer {
+  background: linear-gradient(135deg, #9E7B3E 0%, #D4B475 50%, #9E7B3E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

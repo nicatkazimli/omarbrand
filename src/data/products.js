@@ -1,0 +1,178 @@
+export const products = [
+  {
+    id: 1,
+    sku: "VRN-M-001",
+    category: "outerwear",
+    isNew: true,
+    featured: true,
+    names: {
+      AZ: "Milano Kaşmir & Yun Palto",
+      TR: "Milano Kaşmir & Yün Kaban",
+      EN: "Milano Cashmere & Wool Overcoat",
+    },
+    descriptions: {
+      AZ: "İtalyan toxunuşlu krem kaşmir qarışığı, əl işi astar və zərif kişi kəsimi.",
+      TR: "İtalyan dokuma krem kaşmir karışımı, el işçiliği astar ve keskin erkek kalıbı.",
+      EN: "Italian-woven cream cashmere blend, hand-finished lining, and structured menswear cut.",
+    },
+    sizes: ["S", "M", "L", "XL"],
+    prices: { AZ: 680, TR: 13500, EN: 390 },
+    stock: { AZ: 6, TR: 2, EN: 9 },
+    image:
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 2,
+    sku: "VRN-M-002",
+    category: "knitwear",
+    isNew: true,
+    featured: true,
+    names: {
+      AZ: "Merinos Yunu Polo Sviter",
+      TR: "Merinos Yünü Polo Triko",
+      EN: "Fine Merino Wool Polo Sweater",
+    },
+    descriptions: {
+      AZ: "100% ekstra incə merinos yunu, nəfəsalan toxuma və şampan düymə detalları.",
+      TR: "100% ekstra ince merinos yünü, nefes alan doku ve şampanya düğme detayları.",
+      EN: "100% extra-fine merino wool, breathable knit, and champagne-toned collar buttons.",
+    },
+    sizes: ["S", "M", "L", "XL"],
+    prices: { AZ: 245, TR: 4900, EN: 145 },
+    stock: { AZ: 11, TR: 8, EN: 0 },
+    image:
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 3,
+    sku: "VRN-M-003",
+    category: "hoodies",
+    isNew: true,
+    featured: true,
+    names: {
+      AZ: "Atelier 520 GSM Ağır Hoodie",
+      TR: "Atelier 520 GSM Ağır Hoodie",
+      EN: "Atelier 520 GSM Heavyweight Hoodie",
+    },
+    descriptions: {
+      AZ: "Sıx toxunmuş orqanik pambıq, strukturlaşdırılmış kapüşon və metal qızılı ucluqlar.",
+      TR: "Sık dokunmuş organik pamuk, formlu kapüşon ve altın tonlu metal uçlar.",
+      EN: "Dense organic cotton fleece, structured hood, and brushed gold-tone aglets.",
+    },
+    sizes: ["M", "L", "XL"],
+    prices: { AZ: 210, TR: 4200, EN: 125 },
+    stock: { AZ: 3, TR: 14, EN: 7 },
+    image:
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 4,
+    sku: "VRN-M-004",
+    category: "outerwear",
+    isNew: true,
+    featured: true,
+    names: {
+      AZ: "Bosphorus Zamşa Bomber Gödəkçə",
+      TR: "Bosphorus Süet Bomber Ceket",
+      EN: "Bosphorus Suede Bomber Jacket",
+    },
+    descriptions: {
+      AZ: "Yumşaq dana zamşası, ipək-saten daxili astar və ikitərəfli qızılı fermuar.",
+      TR: "Yumuşak dana süeti, ipek-saten iç astar ve çift yönlü altın fermuar.",
+      EN: "Supple calfskin suede, silk-satin lining, and two-way brushed gold zipper.",
+    },
+    sizes: ["S", "M", "L", "XL"],
+    prices: { AZ: 590, TR: 11800, EN: 340 },
+    stock: { AZ: 0, TR: 5, EN: 4 },
+    image:
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 5,
+    sku: "VRN-M-005",
+    category: "knitwear",
+    isNew: false,
+    featured: false,
+    names: {
+      AZ: "Krem Kaşmir Boğazlı Sviter",
+      TR: "Krem Kaşmir Balıkçı Yaka Kazak",
+      EN: "Cream Cashmere Turtleneck Knit",
+    },
+    descriptions: {
+      AZ: "Pencək altına ideal oturan incə kaşmir-ipək qarışığı, yumşaq boğaz kəsimi.",
+      TR: "Ceket içine kusursuz oturan ince kaşmir-ipek karışımı, yumuşak yaka formu.",
+      EN: "Tailored cashmere-silk blend designed to layer cleanly beneath structured blazers.",
+    },
+    sizes: ["S", "M", "L"],
+    prices: { AZ: 290, TR: 5800, EN: 170 },
+    stock: { AZ: 7, TR: 1, EN: 12 },
+    image:
+      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 6,
+    sku: "VRN-M-006",
+    category: "outerwear",
+    isNew: false,
+    featured: false,
+    names: {
+      AZ: "Sartorial Kətan & Yun Pencək",
+      TR: "Sartorial Keten & Yün Blazer",
+      EN: "Sartorial Linen & Wool Blazer",
+    },
+    descriptions: {
+      AZ: "Yüngül konstruksiyalı çiyin xətti, buynuz düymələr və nəfəsalan İtalyan parçası.",
+      TR: "Hafif omuz yapısı, doğal boynuz düğmeler ve nefes alan İtalyan kumaşı.",
+      EN: "Unstructured natural shoulder, horn buttons, and breathable Italian wool-linen weave.",
+    },
+    sizes: ["M", "L", "XL"],
+    prices: { AZ: 520, TR: 10400, EN: 295 },
+    stock: { AZ: 4, TR: 6, EN: 2 },
+    image:
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 7,
+    sku: "VRN-M-007",
+    category: "accessories",
+    isNew: false,
+    featured: false,
+    names: {
+      AZ: "Florensiya Dəri Kəmər (Qızılı Toka)",
+      TR: "Floransa Deri Kemer (Altın Toka)",
+      EN: "Florentine Leather Belt (Gold Buckle)",
+    },
+    descriptions: {
+      AZ: "Tam taxıl italyan dana dərisi və mat şampan-qızılı massiv pirinç toka.",
+      TR: "Tam sırça İtalyan dana derisi ve mat şampanya-altın masif pirinç toka.",
+      EN: "Full-grain Italian calfskin paired with a brushed champagne-gold solid brass buckle.",
+    },
+    sizes: ["85", "90", "95", "100"],
+    prices: { AZ: 165, TR: 3300, EN: 95 },
+    stock: { AZ: 9, TR: 4, EN: 15 },
+    image:
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 8,
+    sku: "VRN-M-008",
+    category: "hoodies",
+    isNew: false,
+    featured: false,
+    names: {
+      AZ: "Espresso Minimalist Sweatshirt",
+      TR: "Espresso Minimalist Sweatshirt",
+      EN: "Espresso Minimalist Crewneck",
+    },
+    descriptions: {
+      AZ: "Tünd espresso tonunda 480 GSM pambıq, sinədə incə qızılı VERNO tikməsi.",
+      TR: "Koyu espresso tonunda 480 GSM pamuk, göğüste ince altın VERNO nakışı.",
+      EN: "Deep espresso 480 GSM loopwheel cotton with tonal gold VERNO chest embroidery.",
+    },
+    sizes: ["S", "M", "L", "XL"],
+    prices: { AZ: 185, TR: 3700, EN: 110 },
+    stock: { AZ: 2, TR: 0, EN: 6 },
+    image:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+  },
+];

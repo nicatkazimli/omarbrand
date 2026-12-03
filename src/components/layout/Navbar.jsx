@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Search, User, ShoppingBag, Menu, X, Sparkles, Globe } from "lucide-react";
 import { useRegion } from "../../context/RegionContext";
+import { useCart } from "../../context/CartContext";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { region, setRegion, currentRegion } = useRegion();
+  const { totalItems, setIsCartOpen } = useCart();
 
   const regionOptions = [
     { code: "AZ", label: "AZ", currency: "₼" },
@@ -172,12 +174,13 @@ export default function Navbar() {
 
             <button
               type="button"
+              onClick={() => setIsCartOpen(true)}
               aria-label="Cart"
               className="relative p-2 rounded-full text-[#1A1715] hover:text-[#9E7B3E] hover:bg-[#B89352]/10 active:scale-95 transition-all cursor-pointer"
             >
               <ShoppingBag className="w-[19px] h-[19px] stroke-[1.6]" />
               <span className="absolute top-0.5 right-0.5 bg-gradient-to-tr from-[#9E7B3E] to-[#D4B475] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm ring-2 ring-[#FAF8F5]">
-                0
+                {totalItems}
               </span>
             </button>
           </div>

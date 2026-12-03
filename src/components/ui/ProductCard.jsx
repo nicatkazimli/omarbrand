@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { ShoppingBag, Check, MapPin, AlertCircle } from "lucide-react";
 import { useRegion } from "../../context/RegionContext";
+import { useCart } from "../../context/CartContext";
 
 const FALLBACK_MENSWEAR_IMG =
   "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85";
 
 export default function ProductCard({ product }) {
   const { region, currentRegion, formatPrice } = useRegion();
+  const { addToCart } = useCart();
+
   const [selectedSize, setSelectedSize] = useState(
     product.sizes?.[1] || product.sizes?.[0] || "M"
   );
@@ -23,8 +26,9 @@ export default function ProductCard({ product }) {
 
   const handleAddToBag = () => {
     if (isOutOfStock) return;
+    addToCart(product, selectedSize);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
+    setTimeout(() => setAdded(false), 1400);
   };
 
   return (

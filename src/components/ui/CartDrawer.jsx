@@ -1,11 +1,405 @@
-import React from 'react'
+import { useState } from "react";
+import {
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  ShoppingBag,
+  CheckCircle2,
+  Warehouse,
+  MessageCircle,
+  PackageCheck,
+} from "lucide-react";
+import { useCart } from "../../context/CartContext";
+import { useRegion } from "../../context/RegionContext";
 
-const CartDrawer = () => {
+const WHATSAPP_NUMBERS = {
+  TR: "90509998201",
+  AZ: "994513562838",
+};
+
+export default function CartDrawer() {
+  const {
+    cartItems,
+    isCartOpen,
+    setIsCartOpen,
+    updateQuantity,
+    removeFromCart,
+    clearCart,
+    totalItems,
+    subtotal,
+  } = useCart();
+
+  const { region, currentRegion } = useRegion();
+  const [lastOrderTarget, setLastOrderTarget] = useState(null);
+
+  if (!isCartOpen) return null;
+
+  const t = {
+    AZ: {
+      title: "Sizin Səbətiniz",
+      emptyTitle: "Səbətiniz hələ boşdur",
+      emptyDesc: "Seçilmiş regionun anbarından premium kişi geyimlərini kəşf edin.",
+      continueShopping: "ALIŞ-VERİŞƏ DAVAM ET",
+      shippingLabel: "Ekspress Çatdırılma",
+      shippingFree: "ÖDƏNİŞSİZ",
+      subtotalLabel: "Ümumi Məbləğ",
+      waTurkey: "Whatsappla Rəsmiləşdir • Türkiyə",
+      waAzerbaijan: "Whatsappla Rəsmiləşdir • Azərbaycan",
+      orderSentTitle: "Sifariş Kartı Hazırlandı!",
+      orderSentDesc:
+        "Səbətdəki bütün məhsullar WhatsApp sifariş mesajına əlavə olundu.",
+      outInHub: "Bu anbarda bitib",
+      itemsCountLabel: "Məhsul sayı:",
+    },
+    TR: {
+      title: "Alışveriş Sepetiniz",
+      emptyTitle: "Sepetiniz henüz boş",
+      emptyDesc: "Seçili bölgenin deposundan seçkin erkek giyim parçalarını keşfedin.",
+      continueShopping: "ALIŞVERİŞE DEVAM ET",
+      shippingLabel: "Ekspres Kargo",
+      shippingFree: "ÜCRETSİZ",
+      subtotalLabel: "Ara Toplam",
+      waTurkey: "WhatsApp ile Onayla • Türkiye",
+      waAzerbaijan: "WhatsApp ile Onayla • Azerbaycan",
+      orderSentTitle: "Sipariş Kartı Hazırlandı!",
+      orderSentDesc:
+        "Sepetteki tüm ürünler WhatsApp sipariş mesajına eklendi.",
+      outInHub: "Bu depoda tükendi",
+      itemsCountLabel: "Ürün adedi:",
+    },
+    EN: {
+      title: "Your Shopping Bag",
+      emptyTitle: "Your bag is currently empty",
+      emptyDesc: "Explore tailored menswear essentials available in your regional hub.",
+      continueShopping: "CONTINUE SHOPPING",
+      shippingLabel: "Express Courier",
+      shippingFree: "COMPLIMENTARY",
+      subtotalLabel: "Estimated Total",
+      waTurkey: "Order via WhatsApp • Turkey",
+      waAzerbaijan: "Order via WhatsApp • Azerbaijan",
+      orderSentTitle: "Order Card Prepared!",
+      orderSentDesc:
+        "All items in your bag have been formatted into your WhatsApp order.",
+      outInHub: "Out of stock in hub",
+      itemsCountLabel: "Total pieces:",
+    },
+  }[region] || {
+    title: "Your Shopping Bag",
+    emptyTitle: "Your bag is currently empty",
+    emptyDesc: "Explore tailored menswear essentials.",
+    continueShopping: "CONTINUE SHOPPING",
+    shippingLabel: "Express Courier",
+    shippingFree: "COMPLIMENTARY",
+    subtotalLabel: "Estimated Total",
+    waTurkey: "Whatsappla Rəsmiləşdir • Türkiyə",
+    waAzerbaijan: "Whatsappla Rəsmiləşdir • Azərbaycan",
+    orderSentTitle: "Sifariş Kartı Hazırlandı!",
+    orderSentDesc: "Bütün məhsullar sifariş mesajına daxil edildi.",
+    outInHub: "Bu anbarda bitib",
+    itemsCountLabel: "Məhsul sayı:",
+  };
+
+  const buildWhatsAppMessage = (targetCountry) => {
+    const currency = currentRegion.currency;
+    const header =
+      targetCountry === "TR"
+        ? "VERNO MENSWEAR — YENİ SİFARİŞ (TÜRKİYƏ XƏTTİ)"
+        : "VERNO MENSWEAR — YENİ SİFARİŞ (AZƏRBAYCAN XƏTTİ)";
+
+    const lines = cartItems.map((item, index) => {
+      const unitPrice = item.prices?.[region] ?? item.prices?.AZ ?? 0;
+      const lineTotal = unitPrice * item.quantity;
+      const productName = item.names?.[region] || item.names?.AZ || "Məhsul";
+      const skuText = item.sku ? ` [${item.sku}]` : "";
+
+      return `${index + 1}. ${productName}${skuText}
+   • Ölçü: ${item.size} | Say: ${item.quantity} ədəd
+   • Qiymət: ${currency}${unitPrice.toLocaleString()} × ${item.quantity} = ${currency}${lineTotal.toLocaleString()}`;
+    });
+
+    return [
+      `✨ *${header}* ✨`,
+      `📍 Region / Anbar: ${currentRegion.warehouseName} (${region})`,
+      `📦 Ümumi ədəd: ${totalItems} ədəd (${cartItems.length} fərqli məhsul)`,
+      `--------------------------------`,
+      ...lines,
+      `--------------------------------`,
+      `💰 *Yekun Məbləğ:* ${currency}${subtotal.toLocaleString()}`,
+      `🚚 *Çatdırılma:* ${t.shippingFree}`,
+    ].join("\n");
+  };
+
+  const handleWhatsAppCheckout = (targetCountry) => {
+    if (cartItems.length === 0) return;
+
+    const phone = WHATSAPP_NUMBERS[targetCountry];
+    const message = buildWhatsAppMessage(targetCountry);
+    const encodedText = encodeURIComponent(message);
+    const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    setLastOrderTarget(targetCountry);
+    setTimeout(() => {
+      clearCart();
+      setLastOrderTarget(null);
+      setIsCartOpen(false);
+    }, 2200);
+  };
+
   return (
-    <div>
-      cart drawer
-    </div>
-  )
-}
+    <div className="fixed inset-0 z-50 flex justify-end">
+      {/* Arxa tünd bulanıq fon */}
+      <div
+        onClick={() => setIsCartOpen(false)}
+        className="fixed inset-0 bg-[#1A1715]/65 backdrop-blur-xs transition-opacity"
+      />
 
-export default CartDrawer
+      {/* Sağdan açılan Krem + Qızılı Panel */}
+      <aside className="relative z-10 w-full max-w-md bg-gradient-to-b from-[#FAF8F5] via-[#F4EDE2] to-[#FAF8F5] h-full flex flex-col border-l border-[#B89352]/40 shadow-2xl">
+        {/* Üst Başlıq */}
+        <div className="px-5 py-4 bg-[#1A1715] text-[#FAF8F5] border-b border-[#B89352]/35 flex items-center justify-between">
+          <div>
+            <h2 className="font-luxury text-xl sm:text-2xl font-bold tracking-wide text-[#E6D5B8]">
+              {t.title} ({totalItems})
+            </h2>
+            <p className="text-[10px] tracking-[0.16em] uppercase text-[#D4B475] flex items-center gap-1.5 mt-0.5">
+              <Warehouse className="w-3 h-3" />
+              {currentRegion.warehouseName} • {currentRegion.flagText}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(false)}
+            aria-label="Close Cart"
+            className="p-2 rounded-full text-[#E6D5B8] hover:bg-[#B89352]/20 hover:text-white transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Orta Məzmun */}
+        <div className="flex-grow overflow-y-auto px-5 py-5">
+          {lastOrderTarget ? (
+            <div className="h-full flex flex-col items-center justify-center text-center px-4 py-12">
+              <div className="w-16 h-16 rounded-full bg-emerald-900/10 border border-emerald-700/30 flex items-center justify-center text-emerald-800 mb-4">
+                <CheckCircle2 className="w-9 h-9" />
+              </div>
+              <h3 className="font-luxury text-2xl sm:text-3xl font-bold text-[#1A1715] mb-2">
+                {t.orderSentTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5046] leading-relaxed max-w-xs mb-2">
+                {t.orderSentDesc}
+              </p>
+              <span className="px-3 py-1 rounded-full bg-[#1A1715] text-[#D4B475] text-[11px] font-bold tracking-wider">
+                {lastOrderTarget === "TR"
+                  ? "Türkiye • 0509998201"
+                  : "Azərbaycan • 0513562838"}
+              </span>
+            </div>
+          ) : cartItems.length === 0 ? (
+            <div className="h-full flex flex-col items-center justify-center text-center px-4 py-12">
+              <div className="w-16 h-16 rounded-full bg-[#EFE6D8] border border-[#B89352]/40 flex items-center justify-center text-[#9E7B3E] mb-4">
+                <ShoppingBag className="w-7 h-7 stroke-[1.5]" />
+              </div>
+              <h3 className="font-luxury text-2xl font-bold text-[#1A1715] mb-2">
+                {t.emptyTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5046] max-w-xs mb-6 leading-relaxed">
+                {t.emptyDesc}
+              </p>
+              <button
+                type="button"
+                onClick={() => setIsCartOpen(false)}
+                className="px-6 py-3 bg-[#1A1715] text-[#D4B475] text-xs font-bold tracking-[0.18em] uppercase rounded-sm hover:bg-[#9E7B3E] hover:text-white transition-colors cursor-pointer"
+              >
+                {t.continueShopping}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Səbətdəki Bütün Məhsulların Sifariş Kartı Görünüşü */}
+              <div className="rounded-xl bg-[#EFE6D8]/75 border border-[#B89352]/35 p-3.5">
+                <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.14em] uppercase text-[#8C6B32] mb-2.5">
+                  <span className="inline-flex items-center gap-1.5">
+                    <PackageCheck className="w-3.5 h-3.5 text-[#9E7B3E]" />
+                    SİFARİŞ KARTI ({cartItems.length} MƏHSUL)
+                  </span>
+                  <span>
+                    {t.itemsCountLabel} {totalItems}
+                  </span>
+                </div>
+
+                <div className="space-y-1.5 text-[11px] text-[#3A322C] border-t border-[#B89352]/20 pt-2">
+                  {cartItems.map((item, idx) => {
+                    const unitPrice =
+                      item.prices?.[region] ?? item.prices?.AZ ?? 0;
+                    return (
+                      <div
+                        key={`summary-${item.id}-${item.size}`}
+                        className="flex items-center justify-between gap-2"
+                      >
+                        <span className="truncate font-medium">
+                          {idx + 1}. {item.names?.[region] || item.names?.AZ}{" "}
+                          <strong className="text-[#9E7B3E]">
+                            ({item.size} × {item.quantity})
+                          </strong>
+                        </span>
+                        <span className="font-bold text-[#1A1715] shrink-0">
+                          {currentRegion.currency}
+                          {(unitPrice * item.quantity).toLocaleString()}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Hər Bir Məhsulun Ətraflı İdarə Kartı */}
+              {cartItems.map((item) => {
+                const unitPrice = item.prices?.[region] ?? item.prices?.AZ ?? 0;
+                const regionStock = item.stock?.[region] ?? 0;
+
+                return (
+                  <div
+                    key={`${item.id}-${item.size}`}
+                    className="flex gap-3.5 p-3 rounded-xl bg-[#FAF8F5] border border-[#B89352]/30 shadow-xs"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.names?.[region] || item.names?.AZ}
+                      className="w-20 h-24 rounded-lg object-cover object-top bg-[#E5D9C5] shrink-0 border border-[#B89352]/25"
+                    />
+
+                    <div className="flex-grow flex flex-col justify-between min-w-0">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-luxury text-base sm:text-lg font-bold text-[#1A1715] leading-snug truncate">
+                            {item.names?.[region] || item.names?.AZ}
+                          </h4>
+                          <button
+                            type="button"
+                            onClick={() => removeFromCart(item.id, item.size)}
+                            aria-label="Remove item"
+                            className="text-[#8C8074] hover:text-rose-700 transition-colors p-0.5 cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-2 mt-1 text-[11px] text-[#6B5E52]">
+                          <span className="px-2 py-0.5 rounded bg-[#EFE7DA] border border-[#B89352]/30 font-bold text-[#1A1715]">
+                            SIZE: {item.size}
+                          </span>
+                          <span>•</span>
+                          <span className="font-semibold text-[#9E7B3E]">
+                            {currentRegion.currency}
+                            {unitPrice.toLocaleString()}
+                          </span>
+                        </div>
+
+                        {regionStock === 0 && (
+                          <p className="text-[10px] text-rose-700 font-semibold mt-1">
+                            {t.outInHub}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between mt-3 pt-2 border-t border-[#B89352]/15">
+                        <div className="inline-flex items-center rounded-md border border-[#B89352]/40 bg-[#F4EDE2]">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(item.id, item.size, -1)
+                            }
+                            className="p-1.5 text-[#1A1715] hover:text-[#9E7B3E] cursor-pointer"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <span className="px-2.5 text-xs font-bold text-[#1A1715]">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={item.quantity >= regionStock}
+                            onClick={() =>
+                              updateQuantity(item.id, item.size, 1)
+                            }
+                            className="p-1.5 text-[#1A1715] hover:text-[#9E7B3E] disabled:opacity-35 cursor-pointer"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        </div>
+
+                        <span className="font-luxury text-base font-bold text-[#1A1715]">
+                          {currentRegion.currency}
+                          {(unitPrice * item.quantity).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Alt Yekun & 2 Ədəd WhatsApp Rəsmiləşdirmə Düyməsi */}
+        {cartItems.length > 0 && !lastOrderTarget && (
+          <div className="p-5 bg-[#FAF8F5] border-t border-[#B89352]/35 space-y-3">
+            <div className="flex items-center justify-between text-xs text-[#5A5046]">
+              <span>{t.shippingLabel}</span>
+              <span className="font-bold tracking-wider text-emerald-800">
+                {t.shippingFree}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-[#B89352]/20">
+              <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#1A1715]">
+                {t.subtotalLabel}
+              </span>
+              <span className="font-luxury text-2xl font-bold text-[#9E7B3E]">
+                {currentRegion.currency}
+                {subtotal.toLocaleString()}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 pt-1">
+              {/* Türkiyə WhatsApp Düyməsi: 0509998201 -> 90509998201 */}
+              <button
+                type="button"
+                onClick={() => handleWhatsAppCheckout("TR")}
+                className="w-full py-3.5 px-4 bg-[#1A1715] text-[#FAF8F5] text-[11px] font-bold tracking-[0.15em] uppercase rounded-sm hover:bg-gradient-to-r hover:from-[#9E7B3E] hover:to-[#B89352] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2 shadow-md cursor-pointer border border-[#B89352]/40"
+              >
+                <span className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-[#D4B475] shrink-0" />
+                  <span>{t.waTurkey}</span>
+                </span>
+                <span className="text-[10px] text-[#D4B475] font-semibold">
+                  0509998201
+                </span>
+              </button>
+
+              {/* Azərbaycan WhatsApp Düyməsi: 0513562838 -> 994513562838 */}
+              <button
+                type="button"
+                onClick={() => handleWhatsAppCheckout("AZ")}
+                className="w-full py-3.5 px-4 bg-gradient-to-r from-[#9E7B3E] to-[#B89352] text-white text-[11px] font-bold tracking-[0.15em] uppercase rounded-sm hover:from-[#8C6B32] hover:to-[#9E7B3E] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2 shadow-md cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-white shrink-0" />
+                  <span>{t.waAzerbaijan}</span>
+                </span>
+                <span className="text-[10px] text-[#FAF8F5]/90 font-semibold">
+                  0513562838
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}

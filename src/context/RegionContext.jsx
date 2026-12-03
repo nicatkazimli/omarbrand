@@ -1,100 +1,116 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const RegionContext = createContext();
 
-const REGION_CONFIG = {
+export const REGIONS = {
   AZ: {
     code: "AZ",
-    lang: "az",
-    label: "Azərbaycan",
-    shortLabel: "AZ",
     currency: "₼",
-    currencyCode: "AZN",
+    rate: 1, // 1 AZN = 1 AZN
+    flagText: "AZ • AZN",
     warehouseName: "Bakı Stok Anbarı",
-    flagText: "AZ • ₼",
     ui: {
-      announcement: "Ödənişsiz Ekspress Çatdırılma • Kişi Yeni Mövsüm Atelyesi",
-      heroBadge: "YENİ MÖVSÜM • KİŞİ ATELIER 2026",
-      heroTitleTop: "ZƏRİF KİŞİ",
-      heroTitleAccent: "SİLUETİ",
-      heroTitleBottom: "YÜKSƏK DƏRZİLİK",
+      announcement: "2026 KOLLEKSİYASI • BAKI ANBARINDAN EYNİ GÜN ÇATDIRILMA",
+      heroBadge: "KİŞİ ATELIER KOLLEKSİYASI • 2026",
+      heroTitleTop: "Sakit Lüksün",
+      heroTitleAccent: "Zərif",
+      heroTitleBottom: "İmzası.",
       heroDesc:
-        "Müasir kişi üslubu üçün italyan kəsimli üst geyimlər, ağır qramajlı trikotaj və seçilmiş parçaların qızıl balansı.",
-      shopNow: "İNDİ ALIŞ-VERİŞ ET",
-      exploreCollections: "KOLLEKSİYALARI KƏŞF ET",
-      inStockPrefix: "Stokda var:",
-      lowStock: "Son ədədlər:",
-      outOfStock: "Bu anbarda bitib",
-      otherWarehouses: "Digər stoklarda mövcuddur:",
-      addToBag: "SƏBƏTƏ ƏLAVƏ ET",
+        "İtalyan kaşmiri, nəfəsalan təbii parçalar və müasir kişi silueti üçün xüsusi hazırlanmış zamansız qarderob.",
+      shopNow: "KOLLEKSİYANI KƏŞF ET",
+      exploreCollections: "KAPSUL DƏSTLƏR",
+      inStockPrefix: "Stokda:",
+      lowStock: "Son",
+      outOfStock: "Bitib",
       units: "ədəd",
+      otherWarehouses: "Digər anbarlarda:",
+      addToBag: "SƏBƏTƏ ƏLAVƏ ET",
     },
   },
   TR: {
     code: "TR",
-    lang: "tr",
-    label: "Türkiye",
-    shortLabel: "TR",
     currency: "₺",
-    currencyCode: "TRY",
+    rate: 28.6612, // Real məzənnə əmsalı (245 AZN = 7,022 TL)
+    flagText: "TR • TRY",
     warehouseName: "İstanbul Stok Deposu",
-    flagText: "TR • ₺",
     ui: {
-      announcement: "Ücretsiz Ekspres Kargo • Erkek Yeni Sezon Atelier",
-      heroBadge: "YENİ SEZON • ERKEK ATELIER 2026",
-      heroTitleTop: "MODERN ERKEK",
-      heroTitleAccent: "TERZİLİĞİ",
-      heroTitleBottom: "SEÇKİN PARÇALAR",
+      announcement: "2026 KOLEKSİYONU • İSTANBUL DEPOSUNDAN HIZLI TESLİMAT",
+      heroBadge: "ERKEK ATELIER KOLEKSİYONU • 2026",
+      heroTitleTop: "Sessiz Lüksün",
+      heroTitleAccent: "Kusursuz",
+      heroTitleBottom: "İmzası.",
       heroDesc:
-        "Modern erkek stili için ince işçilikli dış giyim, ağır gramajlı triko ve zamansız siluetlerin altın dengesi.",
-      shopNow: "HEMEN KEŞFET",
-      exploreCollections: "KOLEKSİYONLARI İNCELE",
-      inStockPrefix: "Stokta var:",
-      lowStock: "Son adetler:",
-      outOfStock: "Bu depoda tükendi",
-      otherWarehouses: "Diğer depolarda mevcut:",
-      addToBag: "SEPETE EKLE",
+        "İtalyan kaşmiri, doğal dokular ve modern erkek silueti için özel olarak tasarlanmış zamansız gardırop.",
+      shopNow: "KOLEKSİYONU KEŞFET",
+      exploreCollections: "KAPSÜL SETLER",
+      inStockPrefix: "Stokta:",
+      lowStock: "Son",
+      outOfStock: "Tükendi",
       units: "adet",
+      otherWarehouses: "Diğer depolarda:",
+      addToBag: "SEPETE EKLE",
     },
   },
   EN: {
     code: "EN",
-    lang: "en",
-    label: "Europe",
-    shortLabel: "EN",
     currency: "€",
-    currencyCode: "EUR",
+    rate: 0.55, // Real məzənnə əmsalı (AZN -> EUR)
+    flagText: "EU • EUR",
     warehouseName: "European Stock Hub",
-    flagText: "EN • €",
     ui: {
-      announcement: "Complimentary Express Shipping • Menswear New Season Atelier",
-      heroBadge: "NEW SEASON • MENSWEAR ATELIER 2026",
-      heroTitleTop: "REFINED MEN'S",
-      heroTitleAccent: "TAILORING",
-      heroTitleBottom: "ESSENTIAL EDIT",
+      announcement: "2026 COLLECTION • EXPRESS SHIPPING FROM EUROPEAN HUB",
+      heroBadge: "MENSWEAR ATELIER • 2026",
+      heroTitleTop: "The Quiet",
+      heroTitleAccent: "Art of",
+      heroTitleBottom: "Tailoring.",
       heroDesc:
-        "Timeless cuts, heavyweight knits, and Italian-grade fabrics crafted for modern menswear across Europe.",
-      shopNow: "SHOP MENSWEAR",
-      exploreCollections: "VIEW COLLECTIONS",
+        "Italian cashmere, breathable natural weaves, and timeless menswear crafted for effortless authority.",
+      shopNow: "EXPLORE COLLECTION",
+      exploreCollections: "CAPSULE EDITS",
       inStockPrefix: "In stock:",
-      lowStock: "Low stock:",
-      outOfStock: "Out of stock in hub",
-      otherWarehouses: "Available in other hubs:",
-      addToBag: "ADD TO BAG",
+      lowStock: "Only",
+      outOfStock: "Sold out",
       units: "pcs",
+      otherWarehouses: "Available at:",
+      addToBag: "ADD TO BAG",
     },
   },
 };
 
 export function RegionProvider({ children }) {
-  const [region, setRegion] = useState("AZ");
+  const [region, setRegion] = useState(() => {
+    try {
+      const saved = localStorage.getItem("verno_region");
+      return saved && REGIONS[saved] ? saved : "AZ";
+    } catch {
+      return "AZ";
+    }
+  });
 
-  const currentRegion = REGION_CONFIG[region] || REGION_CONFIG.AZ;
+  useEffect(() => {
+    try {
+      localStorage.setItem("verno_region", region);
+    } catch {
+      // ignore
+    }
+  }, [region]);
 
-  const formatPrice = (pricesObj) => {
-    if (!pricesObj) return "";
-    const amount = pricesObj[region] ?? pricesObj.AZ;
-    return `${currentRegion.currency}${Number(amount).toLocaleString()}`;
+  const currentRegion = REGIONS[region] || REGIONS.AZ;
+
+  // Baza AZN qiymətini seçilmiş regionun valyutasına real məzənnə ilə çevirir
+  const getPrice = (pricesOrAmount) => {
+    const baseAzn =
+      typeof pricesOrAmount === "number"
+        ? pricesOrAmount
+        : pricesOrAmount?.AZ ?? 0;
+
+    return Math.round(baseAzn * currentRegion.rate);
+  };
+
+  // Formatlanmış qiymət qaytarır (məs: ₺7,022 və ya ₼245)
+  const formatPrice = (pricesOrAmount) => {
+    const converted = getPrice(pricesOrAmount);
+    return `${currentRegion.currency}${converted.toLocaleString("en-US")}`;
   };
 
   return (
@@ -102,8 +118,8 @@ export function RegionProvider({ children }) {
       value={{
         region,
         setRegion,
-        regions: REGION_CONFIG,
         currentRegion,
+        getPrice,
         formatPrice,
       }}
     >

@@ -126,7 +126,6 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-
           {/* Sağ tərəf: Region/Dil Keçiricisi (AZ | TR | EN) + İkonlar */}
           <div className="flex items-center gap-1 sm:gap-2.5">
             

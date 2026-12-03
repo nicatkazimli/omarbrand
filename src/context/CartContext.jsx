@@ -4,7 +4,7 @@ import { useRegion } from "./RegionContext";
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const { region } = useRegion();
+  const { region, getPrice } = useRegion();
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const [cartItems, setCartItems] = useState(() => {
@@ -87,7 +87,7 @@ export function CartProvider({ children }) {
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const subtotal = cartItems.reduce((sum, item) => {
-    const unitPrice = item.prices?.[region] ?? item.prices?.AZ ?? 0;
+    const unitPrice = getPrice(item.prices);
     return sum + unitPrice * item.quantity;
   }, 0);
 

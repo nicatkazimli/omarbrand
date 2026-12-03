@@ -30,7 +30,7 @@ export default function CartDrawer() {
     subtotal,
   } = useCart();
 
-  const { region, currentRegion } = useRegion();
+  const { region, currentRegion, getPrice } = useRegion();
   const [lastOrderTarget, setLastOrderTarget] = useState(null);
 
   if (!isCartOpen) return null;
@@ -108,14 +108,14 @@ export default function CartDrawer() {
         : "VERNO MENSWEAR — YENİ SİFARİŞ (AZƏRBAYCAN XƏTTİ)";
 
     const lines = cartItems.map((item, index) => {
-      const unitPrice = item.prices?.[region] ?? item.prices?.AZ ?? 0;
+      const unitPrice = getPrice(item.prices);
       const lineTotal = unitPrice * item.quantity;
       const productName = item.names?.[region] || item.names?.AZ || "Məhsul";
       const skuText = item.sku ? ` [${item.sku}]` : "";
 
       return `${index + 1}. ${productName}${skuText}
    • Ölçü: ${item.size} | Say: ${item.quantity} ədəd
-   • Qiymət: ${currency}${unitPrice.toLocaleString()} × ${item.quantity} = ${currency}${lineTotal.toLocaleString()}`;
+   • Qiymət: ${currency}${unitPrice.toLocaleString("en-US")} × ${item.quantity} = ${currency}${lineTotal.toLocaleString("en-US")}`;
     });
 
     return [
@@ -125,7 +125,7 @@ export default function CartDrawer() {
       `--------------------------------`,
       ...lines,
       `--------------------------------`,
-      `💰 *Yekun Məbləğ:* ${currency}${subtotal.toLocaleString()}`,
+      `💰 *Yekun Məbləğ:* ${currency}${subtotal.toLocaleString("en-US")}`,
       `🚚 *Çatdırılma:* ${t.shippingFree}`,
     ].join("\n");
   };
@@ -150,13 +150,11 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      {/* Arxa tünd bulanıq fon */}
       <div
         onClick={() => setIsCartOpen(false)}
         className="fixed inset-0 bg-[#1A1715]/65 backdrop-blur-xs transition-opacity"
       />
 
-      {/* Sağdan açılan Krem + Qızılı Panel */}
       <aside className="relative z-10 w-full max-w-md bg-gradient-to-b from-[#FAF8F5] via-[#F4EDE2] to-[#FAF8F5] h-full flex flex-col border-l border-[#B89352]/40 shadow-2xl">
         {/* Üst Başlıq */}
         <div className="px-5 py-4 bg-[#1A1715] text-[#FAF8F5] border-b border-[#B89352]/35 flex items-center justify-between">
@@ -234,8 +232,7 @@ export default function CartDrawer() {
 
                 <div className="space-y-1.5 text-[11px] text-[#3A322C] border-t border-[#B89352]/20 pt-2">
                   {cartItems.map((item, idx) => {
-                    const unitPrice =
-                      item.prices?.[region] ?? item.prices?.AZ ?? 0;
+                    const unitPrice = getPrice(item.prices);
                     return (
                       <div
                         key={`summary-${item.id}-${item.size}`}
@@ -249,7 +246,7 @@ export default function CartDrawer() {
                         </span>
                         <span className="font-bold text-[#1A1715] shrink-0">
                           {currentRegion.currency}
-                          {(unitPrice * item.quantity).toLocaleString()}
+                          {(unitPrice * item.quantity).toLocaleString("en-US")}
                         </span>
                       </div>
                     );
@@ -259,7 +256,7 @@ export default function CartDrawer() {
 
               {/* Hər Bir Məhsulun Ətraflı İdarə Kartı */}
               {cartItems.map((item) => {
-                const unitPrice = item.prices?.[region] ?? item.prices?.AZ ?? 0;
+                const unitPrice = getPrice(item.prices);
                 const regionStock = item.stock?.[region] ?? 0;
 
                 return (
@@ -296,7 +293,7 @@ export default function CartDrawer() {
                           <span>•</span>
                           <span className="font-semibold text-[#9E7B3E]">
                             {currentRegion.currency}
-                            {unitPrice.toLocaleString()}
+                            {unitPrice.toLocaleString("en-US")}
                           </span>
                         </div>
 
@@ -335,7 +332,7 @@ export default function CartDrawer() {
 
                         <span className="font-luxury text-base font-bold text-[#1A1715]">
                           {currentRegion.currency}
-                          {(unitPrice * item.quantity).toLocaleString()}
+                          {(unitPrice * item.quantity).toLocaleString("en-US")}
                         </span>
                       </div>
                     </div>
@@ -362,12 +359,11 @@ export default function CartDrawer() {
               </span>
               <span className="font-luxury text-2xl font-bold text-[#9E7B3E]">
                 {currentRegion.currency}
-                {subtotal.toLocaleString()}
+                {subtotal.toLocaleString("en-US")}
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5 pt-1">
-              {/* Türkiyə WhatsApp Düyməsi: 0509998201 -> 90509998201 */}
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("TR")}
@@ -382,7 +378,6 @@ export default function CartDrawer() {
                 </span>
               </button>
 
-              {/* Azərbaycan WhatsApp Düyməsi: 0513562838 -> 994513562838 */}
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("AZ")}

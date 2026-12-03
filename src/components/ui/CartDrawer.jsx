@@ -14,7 +14,7 @@ import { useCart } from "../../context/CartContext";
 import { useRegion } from "../../context/RegionContext";
 
 const WHATSAPP_NUMBERS = {
-  TR: "90509998201",
+  TR: "994509998201",
   AZ: "994513562838",
 };
 

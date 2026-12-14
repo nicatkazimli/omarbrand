@@ -2,6 +2,9 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const RegionContext = createContext();
 
+const RATES_CACHE_KEY = "omar_live_rates_azn_v1";
+const RATES_CACHE_TTL_MS = 1000 * 60 * 60; // 1 saat
+
 export const REGIONS = {
   AZ: {
     code: "AZ",
@@ -30,7 +33,7 @@ export const REGIONS = {
   TR: {
     code: "TR",
     currency: "₺",
-    rate: 28.6612, // Real məzənnə əmsalı (245 AZN = 7,022 TL)
+    rate: 30.13, // Ehtiyat (fallback) məzənnə: 1 AZN -> TRY
     flagText: "TR • TRY",
     warehouseName: "İstanbul Stok Deposu",
     ui: {
@@ -54,7 +57,7 @@ export const REGIONS = {
   EN: {
     code: "EN",
     currency: "€",
-    rate: 0.55, // Real məzənnə əmsalı (AZN -> EUR)
+    rate: 0.55, // Ehtiyat (fallback) məzənnə: 1 AZN -> EUR
     flagText: "EU • EUR",
     warehouseName: "European Stock Hub",
     ui: {
@@ -77,6 +80,22 @@ export const REGIONS = {
   },
 };
 
+function getInitialRates() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.timestamp < RATES_CACHE_TTL_MS && cached.rates) {
+      return cached.rates;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return {
+    AZ: REGIONS.AZ.rate,
+    TR: REGIONS.TR.rate,
+    EN: REGIONS.EN.rate,
+  };
+}
+
 export function RegionProvider({ children }) {
   const [region, setRegion] = useState(() => {
     try {
@@ -87,6 +106,9 @@ export function RegionProvider({ children }) {
     }
   });
 
+  const [liveRates, setLiveRates] = useState(getInitialRates);
+  const [ratesUpdatedAt, setRatesUpdatedAt] = useState(null);
+
   useEffect(() => {
     try {
       localStorage.setItem("verno_region", region);
@@ -95,19 +117,62 @@ export function RegionProvider({ children }) {
     }
   }, [region]);
 
-  const currentRegion = REGIONS[region] || REGIONS.AZ;
+  useEffect(() => {
+    let active = true;
 
-  // Baza AZN qiymətini seçilmiş regionun valyutasına real məzənnə ilə çevirir
+    async function fetchLiveRates() {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/AZN");
+        if (!res.ok) throw new Error("Failed to load live FX rates");
+        const data = await res.json();
+
+        const nextRates = {
+          AZ: 1,
+          TR: Number(data?.rates?.TRY) > 0 ? Number(data.rates.TRY) : REGIONS.TR.rate,
+          EN: Number(data?.rates?.EUR) > 0 ? Number(data.rates.EUR) : REGIONS.EN.rate,
+        };
+
+        if (active) {
+          setLiveRates(nextRates);
+          setRatesUpdatedAt(new Date().toISOString());
+          try {
+            localStorage.setItem(
+              RATES_CACHE_KEY,
+              JSON.stringify({ timestamp: Date.now(), rates: nextRates })
+            );
+          } catch {
+            // ignore
+          }
+        }
+      } catch {
+        // API əlçatan olmadıqda mövcud / fallback məzənnələr qalır
+      }
+    }
+
+    fetchLiveRates();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const baseRegion = REGIONS[region] || REGIONS.AZ;
+  const activeRate = liveRates[region] ?? baseRegion.rate;
+  const currentRegion = {
+    ...baseRegion,
+    rate: activeRate,
+  };
+
+  // Baza AZN qiymətini seçilmiş regionun valyutasına canlı məzənnə ilə çevirir
   const getPrice = (pricesOrAmount) => {
     const baseAzn =
       typeof pricesOrAmount === "number"
         ? pricesOrAmount
         : pricesOrAmount?.AZ ?? 0;
 
-    return Math.round(baseAzn * currentRegion.rate);
+    return Math.round(baseAzn * activeRate);
   };
 
-  // Formatlanmış qiymət qaytarır (məs: ₺7,022 və ya ₼245)
+  // Formatlanmış qiymət qaytarır (məs: ₺3,013 və ya ₼100)
   const formatPrice = (pricesOrAmount) => {
     const converted = getPrice(pricesOrAmount);
     return `${currentRegion.currency}${converted.toLocaleString("en-US")}`;
@@ -119,6 +184,8 @@ export function RegionProvider({ children }) {
         region,
         setRegion,
         currentRegion,
+        liveRates,
+        ratesUpdatedAt,
         getPrice,
         formatPrice,
       }}

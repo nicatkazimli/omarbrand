@@ -373,10 +373,6 @@ export default function About() {
   return (
     <div className="bg-[#FAF8F5] text-[#1A1715] overflow-x-clip">
       <style>{`
-        @keyframes omarSpinSeal {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
         @keyframes omarAuraFloat {
           0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
           50% { transform: translate(-18px, 14px) scale(1.12); opacity: 0.78; }
@@ -388,13 +384,6 @@ export default function About() {
         @keyframes omarFadeSlide {
           from { opacity: 0; transform: translateY(16px); }
           to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes omarBorderGlow {
-          0%, 100% { border-color: rgba(184, 147, 82, 0.35); }
-          50% { border-color: rgba(212, 180, 117, 0.85); }
-        }
-        .omar-spin {
-          animation: omarSpinSeal 24s linear infinite;
         }
         .omar-aura {
           animation: omarAuraFloat 8s ease-in-out infinite;
@@ -417,8 +406,18 @@ export default function About() {
         .omar-panel-enter {
           animation: omarFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .omar-glow-box {
-          animation: omarBorderGlow 4.5s ease-in-out infinite;
+        /* Gün işığı düşən box-shadow effekti */
+        .omar-sunlight-shadow {
+          box-shadow:
+            14px 18px 36px rgba(158, 123, 62, 0.24),
+            6px 10px 20px rgba(26, 23, 21, 0.12),
+            -10px -10px 26px rgba(255, 250, 235, 0.92),
+            inset 0 1px 0 rgba(255, 253, 245, 0.85);
+        }
+        .omar-sunlight-text {
+          text-shadow:
+            8px 10px 20px rgba(158, 123, 62, 0.24),
+            -4px -4px 12px rgba(255, 250, 235, 0.9);
         }
         .omar-hover-lift {
           transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -427,12 +426,14 @@ export default function About() {
         }
         .omar-hover-lift:hover {
           transform: translateY(-7px);
-          box-shadow: 0 22px 48px rgba(158, 123, 62, 0.2);
+          box-shadow:
+            18px 24px 48px rgba(158, 123, 62, 0.28),
+            -8px -8px 22px rgba(255, 250, 235, 0.92);
         }
       `}</style>
 
       {/* =====================================================================
-          1. MEMARİ HERO BLOKU (Şəkilsiz, sırf tipografiya, aura və fırlanan möhür)
+1. MEMARİ HERO BLOKU
          ===================================================================== */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-8 border-b border-[#B89352]/30 bg-gradient-to-br from-[#FAF8F5] via-[#F3ECE0] to-[#E7DCC8]">
         {/* İncə memari tor xətləri */}
@@ -446,85 +447,73 @@ export default function About() {
         />
         <div className="pointer-events-none omar-aura absolute -top-24 right-10 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-[#D4B475]/25 blur-3xl" />
 
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-6 omar-panel-enter">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF8F5]/90 border border-[#B89352]/45 shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#9E7B3E]" />
-                <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#8C6B32]">
-                  {t.eyebrow}
-                </span>
-              </div>
-
-              <h1 className="font-luxury text-4xl sm:text-6xl lg:text-[68px] font-bold leading-[1.04] tracking-tight text-[#1A1715]">
-                {t.heroTitle1}{" "}
-                <span className="italic omar-gold-shimmer">{t.heroAccent}</span>
-                <span className="block mt-1">{t.heroTitle2}</span>
-              </h1>
-
-              <p className="text-sm sm:text-lg text-[#4A423B] leading-relaxed max-w-2xl border-l-2 border-[#B89352] pl-4">
-                {t.heroDesc}
-              </p>
-
-              {/* 3 Əsas Göstərici */}
-              <div className="grid grid-cols-3 gap-4 pt-3 max-w-xl">
-                <div className="p-4 rounded-xl bg-[#FAF8F5]/85 border border-[#B89352]/30">
-                  <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#9E7B3E]">
-                    0{stats.markets}
-                  </p>
-                  <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat1}</p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FAF8F5]/85 border border-[#B89352]/30">
-                  <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#1A1715]">
-                    {stats.standards}%
-                  </p>
-                  <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat2}</p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FAF8F5]/85 border border-[#B89352]/30">
-                  <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#1A1715]">
-                    {stats.support}/7
-                  </p>
-                  <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat3}</p>
-                </div>
-              </div>
+        <div className="max-w-7xl mx-auto relative z-10 space-y-12">
+          <div className="space-y-6 omar-panel-enter">
+            <div className="omar-sunlight-shadow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF8F5]/95 border border-[#B89352]/45">
+              <Sparkles className="w-3.5 h-3.5 text-[#9E7B3E]" />
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#8C6B32]">
+                {t.eyebrow}
+              </span>
             </div>
 
-            {/* Sağ: Fırlanan Qızılı Brend Möhürü + Monogram Kartı */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center">
-              <div className="omar-glow-box relative w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-[#1A1715] border-2 border-[#B89352]/50 shadow-[0_25px_60px_rgba(26,23,21,0.22)] flex items-center justify-center">
-                <svg viewBox="0 0 100 100" className="w-60 h-60 sm:w-64 sm:h-64 omar-spin">
-                  <defs>
-                    <path
-                      id="omarBrandSeal"
-                      d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
-                    />
-                  </defs>
-                  <text
-                    fill="#D4B475"
-                    fontSize="7.4"
-                    fontWeight="700"
-                    letterSpacing="2.3"
-                  >
-                    <textPath href="#omarBrandSeal">{t.sealText}</textPath>
-                  </text>
-                </svg>
+            <h1 className="omar-sunlight-text font-luxury not-italic text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.08] tracking-normal text-[#1A1715] pr-3">
+              {t.heroTitle1}{" "}
+              <span className="omar-gold-shimmer not-italic inline-block pr-3">
+                {t.heroAccent}
+              </span>
+              <span className="block mt-1">{t.heroTitle2}</span>
+            </h1>
 
-                <div className="absolute inset-14 rounded-full border border-[#B89352]/35 bg-[#231F1C] flex flex-col items-center justify-center text-center px-3">
-                  <span className="font-luxury text-2xl sm:text-3xl font-bold tracking-[0.18em] text-[#FAF8F5]">
-                    OMAR
-                  </span>
-                  <span className="text-[9px] tracking-[0.32em] uppercase text-[#D4B475] mt-0.5">
-                    BRAND • 2026
-                  </span>
-                </div>
+            <p className="omar-sunlight-shadow rounded-xl bg-[#FAF8F5]/75 text-sm sm:text-lg text-[#4A423B] leading-relaxed max-w-2xl border-l-2 border-[#B89352] px-5 py-3.5">
+              {t.heroDesc}
+            </p>
+
+            {/* 3 Əsas Göstərici */}
+            <div className="grid grid-cols-3 gap-4 pt-2 max-w-xl">
+              <div className="omar-sunlight-shadow p-4 rounded-xl bg-[#FAF8F5]/90 border border-[#B89352]/30">
+                <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#9E7B3E]">
+                  0{stats.markets}
+                </p>
+                <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat1}</p>
               </div>
+              <div className="omar-sunlight-shadow p-4 rounded-xl bg-[#FAF8F5]/90 border border-[#B89352]/30">
+                <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#1A1715]">
+                  {stats.standards}%
+                </p>
+                <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat2}</p>
+              </div>
+              <div className="omar-sunlight-shadow p-4 rounded-xl bg-[#FAF8F5]/90 border border-[#B89352]/30">
+                <p className="font-luxury text-2xl sm:text-4xl font-bold text-[#1A1715]">
+                  {stats.support}/7
+                </p>
+                <p className="text-[11px] text-[#5A5046] mt-0.5">{t.stat3}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Yan-yana iki ədəd şəkil kartı */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-2">
+            <div className="omar-sunlight-shadow relative overflow-hidden rounded-2xl bg-[#1A1715] border border-[#B89352]/40 w-full max-w-sm">
+              <img
+                src="/images/Gemini_Generated_Image_quja7cquja7cquja.jpeg"
+                alt="OMAR BRAND"
+                className="w-full h-auto block object-contain"
+              />
+            </div>
+
+            <div className="omar-sunlight-shadow relative overflow-hidden rounded-2xl bg-[#1A1715] border border-[#B89352]/40 w-full max-w-sm">
+              <img
+                src="/images/random.jpeg"
+                alt="OMAR BRAND"
+                className="w-full h-auto block object-contain"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          2. BREND HAQQINDA & 3 DƏYƏR SÜTUNU
+2. BREND HAQQINDA & 3 DƏYƏR SÜTUNU
          ===================================================================== */}
       <section className="py-16 sm:py-22 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-[#B89352]/25">
@@ -532,12 +521,12 @@ export default function About() {
             <span className="text-[10px] font-bold tracking-[0.24em] uppercase text-[#9E7B3E]">
               {t.storyTag}
             </span>
-            <h2 className="font-luxury text-3xl sm:text-5xl font-bold text-[#1A1715] leading-tight">
+            <h2 className="omar-sunlight-text font-luxury text-3xl sm:text-5xl font-bold text-[#1A1715] leading-tight">
               {t.storyTitle}
             </h2>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-[#4A423B] leading-relaxed">
+          <div className="omar-sunlight-shadow rounded-2xl bg-[#FAF8F5]/85 border border-[#B89352]/25 p-6 lg:col-span-7 space-y-4 text-sm sm:text-base text-[#4A423B] leading-relaxed">
             <p>{t.storyP1}</p>
             <p>{t.storyP2}</p>
           </div>
@@ -549,7 +538,7 @@ export default function About() {
             return (
               <div
                 key={item.title}
-                className="omar-hover-lift p-7 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-[#F3ECE0] border border-[#B89352]/35"
+                className="omar-hover-lift omar-sunlight-shadow p-7 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-[#F3ECE0] border border-[#B89352]/35"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#1A1715] text-[#D4B475] flex items-center justify-center mb-5 shadow-sm">
                   <Icon className="w-5 h-5" />
@@ -567,7 +556,7 @@ export default function About() {
       </section>
 
       {/* =====================================================================
-          3. İNTERAKTİV 3 BAZAR PANELİ (AZƏRBAYCAN • TÜRKİYƏ • AVROPA)
+3. İNTERAKTİV 3 BAZAR PANELİ (AZƏRBAYCAN • TÜRKİYƏ • AVROPA)
          ===================================================================== */}
       <section className="py-16 sm:py-22 px-4 sm:px-8 bg-[#1A1715] text-[#FAF8F5] border-y border-[#B89352]/35">
         <div className="max-w-7xl mx-auto">
@@ -652,14 +641,14 @@ export default function About() {
       </section>
 
       {/* =====================================================================
-          4. BREND İNKİŞAF MƏRHƏLƏLƏRİ (ROADMAP) & ƏLAQƏ BLOKU
+4. BREND İNKİŞAF MƏRHƏLƏLƏRİ (ROADMAP) & ƏLAQƏ BLOKU
          ===================================================================== */}
       <section className="py-16 sm:py-22 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="mb-10">
           <span className="text-[10px] font-bold tracking-[0.24em] uppercase text-[#9E7B3E]">
             {t.roadmapTag}
           </span>
-          <h2 className="font-luxury text-3xl sm:text-5xl font-bold text-[#1A1715] mt-1">
+          <h2 className="omar-sunlight-text font-luxury text-3xl sm:text-5xl font-bold text-[#1A1715] mt-1">
             {t.roadmapTitle}
           </h2>
         </div>
@@ -668,7 +657,7 @@ export default function About() {
           {t.roadmap.map((item) => (
             <div
               key={item.step}
-              className="omar-hover-lift p-7 rounded-2xl bg-[#FAF8F5] border border-[#B89352]/35 relative overflow-hidden"
+              className="omar-hover-lift omar-sunlight-shadow p-7 rounded-2xl bg-[#FAF8F5] border border-[#B89352]/35 relative overflow-hidden"
             >
               <span className="inline-block px-3 py-1 rounded-xs bg-[#1A1715] text-[#D4B475] text-[10px] font-bold tracking-[0.2em] uppercase mb-4">
                 {item.step}
@@ -684,7 +673,7 @@ export default function About() {
         </div>
 
         {/* Alt Korporativ CTA Zolağı */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#F3ECE0] via-[#EFE6D6] to-[#F3ECE0] border border-[#B89352]/40 p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="omar-sunlight-shadow rounded-2xl bg-gradient-to-r from-[#F3ECE0] via-[#EFE6D6] to-[#F3ECE0] border border-[#B89352]/40 p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
             <h3 className="font-luxury text-2xl sm:text-3xl font-bold text-[#1A1715]">
               {t.ctaTitle}
@@ -694,7 +683,7 @@ export default function About() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#1A1715] text-[#FAF8F5] text-xs font-bold tracking-[0.18em] uppercase rounded-sm hover:bg-[#9E7B3E] transition-colors shrink-0 shadow-md"
+            className="omar-sunlight-shadow inline-flex items-center gap-2.5 px-7 py-4 bg-[#1A1715] text-[#FAF8F5] text-xs font-bold tracking-[0.18em] uppercase rounded-sm hover:bg-[#9E7B3E] transition-colors shrink-0"
           >
             <span>{t.ctaBtn}</span>
             <ArrowRight className="w-4 h-4 text-[#D4B475]" />

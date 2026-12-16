@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-luxury: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-luxury: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @layer base {
@@ -17,14 +17,15 @@
   body {
     background-color: #FAF8F5;
     color: #1A1715;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
 .font-luxury {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
   font-style: normal;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 

@@ -31,7 +31,7 @@ export default function Shop() {
       { id: "outerwear", label: "ÜST GEYİM" },
       { id: "shirts", label: "KÖYNƏKLƏR" },
       { id: "pants", label: "ŞALVARLAR" },
-      { id: "hoodies", label: "HOODIE & SWEAT" },
+      { id: "shoes", label: "AYAQQABILAR" },
       { id: "accessories", label: "AKSESSUARLAR" },
     ],
     TR: [
@@ -39,7 +39,7 @@ export default function Shop() {
       { id: "outerwear", label: "DIŞ GİYİM" },
       { id: "shirts", label: "GÖMLEKLER" },
       { id: "pants", label: "PANTALON" },
-      { id: "hoodies", label: "HOODIE & SWEAT" },
+      { id: "shoes", label: "AYAKKABILAR" },
       { id: "accessories", label: "AKSESUARLAR" },
     ],
     EN: [
@@ -47,7 +47,7 @@ export default function Shop() {
       { id: "outerwear", label: "OUTERWEAR" },
       { id: "shirts", label: "SHIRTS" },
       { id: "pants", label: "PANTS" },
-      { id: "hoodies", label: "HOODIES" },
+      { id: "shoes", label: "SHOES" },
       { id: "accessories", label: "ACCESSORIES" },
     ],
   };
@@ -169,7 +169,6 @@ export default function Shop() {
         .omar-fade-up {
           animation: omarFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        /* Pəncərədən düşən günəş şüası zolaqları */
         .omar-window-sunbeam {
           position: absolute;
           inset: -25% -15%;
@@ -188,7 +187,6 @@ export default function Shop() {
           pointer-events: none;
           animation: omarWindowSunDrift 11s ease-in-out infinite;
         }
-        /* Pəncərə çərçivəsinin düşürdüyü kölgə qatı */
         .omar-window-shadow-cast {
           position: absolute;
           inset: -20% -10%;
@@ -203,25 +201,84 @@ export default function Shop() {
           pointer-events: none;
           animation: omarWindowShadowDrift 11s ease-in-out infinite;
         }
-        /* Yazıların arxasında pəncərə işığı + sərt kölgə */
         .omar-sunlit-text-box {
           box-shadow:
-            14px 18px 34px rgba(26, 23, 21, 0.22),
-            -8px -8px 24px rgba(255, 252, 245, 0.9),
-            inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            18px 24px 44px rgba(26, 23, 21, 0.28),
+            8px 12px 20px rgba(158, 123, 62, 0.22),
+            -10px -10px 28px rgba(255, 252, 245, 0.95),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
         .omar-sunlit-heading {
           text-shadow:
             10px 14px 24px rgba(26, 23, 21, 0.24),
             -4px -4px 14px rgba(255, 252, 245, 0.85);
         }
-        /* Şəkillərin və kartların arxasında pəncərə kölgəsi */
         .omar-sunlit-card-shadow {
           box-shadow:
-            16px 22px 42px rgba(26, 23, 21, 0.25),
-            6px 8px 14px rgba(26, 23, 21, 0.14),
-            -6px -6px 20px rgba(255, 250, 238, 0.7);
+            20px 28px 52px rgba(26, 23, 21, 0.32),
+            10px 14px 24px rgba(158, 123, 62, 0.22),
+            -8px -8px 26px rgba(255, 250, 238, 0.85),
+            0 0 0 1px rgba(184, 147, 82, 0.28);
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .omar-sunlit-card-shadow:hover {
+          transform: translateY(-4px);
+          box-shadow:
+            26px 36px 64px rgba(26, 23, 21, 0.38),
+            12px 18px 30px rgba(158, 123, 62, 0.3),
+            -10px -10px 30px rgba(255, 252, 245, 0.95),
+            0 0 0 1px rgba(184, 147, 82, 0.45);
+        }
+
+        /* Eyni hündürlük, sabit mətn yerləşimi və düymə hizalanması */
+        .omar-product-grid > div > * {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+        .omar-product-grid .aspect-square,
+        .omar-product-grid [class*="aspect-"] {
+          height: 270px !important;
+          min-height: 270px !important;
+          max-height: 270px !important;
+          flex-shrink: 0;
+        }
+        .omar-product-grid img {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          padding: 10px !important;
+          background-color: #F6F1E7 !important;
+          transform: scale(0.94);
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .omar-product-grid > div:hover img {
+          transform: scale(0.99);
+        }
+        .omar-product-grid h3,
+        .omar-product-grid [class*="title"] {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          min-height: 3.1rem;
+        }
+        .omar-product-grid p {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .omar-product-grid > div > * > :last-child {
+          margin-top: auto;
+        }
+        .omar-product-grid button[type="button"],
+        .omar-product-grid button:last-child {
+          min-height: 44px;
+          white-space: nowrap;
+        }
+
         .no-scrollbar::-webkit-scrollbar {
           display: none;
         }
@@ -239,7 +296,7 @@ export default function Shop() {
         <div className="omar-fade-up relative z-10 max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-7">
           <div className="omar-sunlit-text-box rounded-2xl bg-[#FAF8F5]/75 backdrop-blur-xs border border-[#B89352]/30 p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#B89352]/45 text-[#8C6B32] text-[10px] sm:text-xs font-semibold tracking-[0.18em] uppercase shadow-[6px_8px_18px_rgba(26,23,21,0.14)]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#B89352]/45 text-[#8C6B32] text-[10px] sm:text-xs font-semibold tracking-[0.18em] uppercase shadow-[8px_10px_22px_rgba(26,23,21,0.18)]">
                 <Sparkles className="w-3.5 h-3.5 text-[#9E7B3E]" />
                 <span>{t.badge}</span>
               </div>
@@ -260,7 +317,7 @@ export default function Shop() {
           {/* Ümumi Stok Kartı */}
           <div className="omar-sunlit-card-shadow relative group bg-gradient-to-br from-[#1F1B18] via-[#1A1715] to-[#12100E] text-[#FAF8F5] px-5 py-4 rounded-2xl border border-[#B89352]/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-4 self-start lg:self-end overflow-hidden">
             <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-[#D4B475]/15 to-transparent" />
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#9E7B3E] via-[#C5A059] to-[#E6D5B8] flex items-center justify-center text-[#1A1715] shrink-0 shadow-[6px_8px_18px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#9E7B3E] via-[#C5A059] to-[#E6D5B8] flex items-center justify-center text-[#1A1715] shrink-0 shadow-[8px_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300">
               <Warehouse className="w-5 h-5" />
             </div>
             <div>
@@ -279,7 +336,7 @@ export default function Shop() {
       </section>
 
       {/* 2. Sticky Filtr, Axtarış və Stok Paneli */}
-      <section className="sticky top-16 md:top-20 z-30 bg-[#FAF8F5]/92 backdrop-blur-xl border-b border-[#B89352]/30 shadow-[10px_14px_28px_rgba(26,23,21,0.14)]">
+      <section className="sticky top-16 md:top-20 z-30 bg-[#FAF8F5]/92 backdrop-blur-xl border-b border-[#B89352]/30 shadow-[14px_20px_38px_rgba(26,23,21,0.22),-6px_-4px_18px_rgba(255,252,245,0.85)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
           {/* Kateqoriya Düymələri */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0 no-scrollbar">
@@ -293,8 +350,8 @@ export default function Shop() {
                   onClick={() => handleCategoryChange(cat.id)}
                   className={`px-4 py-2 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase whitespace-nowrap transition-all duration-300 cursor-pointer ${
                     active
-                      ? "bg-[#1A1715] text-[#D4B475] border border-[#B89352]/60 shadow-[8px_10px_20px_rgba(26,23,21,0.25)] scale-[1.02]"
-                      : "bg-[#EFE7DA]/90 text-[#4A423B] border border-[#B89352]/30 shadow-[4px_6px_12px_rgba(26,23,21,0.09)] hover:border-[#9E7B3E] hover:text-[#1A1715] hover:bg-[#FAF8F5]"
+                      ? "bg-[#1A1715] text-[#D4B475] border border-[#B89352]/60 shadow-[10px_14px_26px_rgba(26,23,21,0.32)] scale-[1.02]"
+                      : "bg-[#EFE7DA]/90 text-[#4A423B] border border-[#B89352]/30 shadow-[6px_8px_16px_rgba(26,23,21,0.14)] hover:border-[#9E7B3E] hover:text-[#1A1715] hover:bg-[#FAF8F5]"
                   }`}
                 >
                   {cat.label}
@@ -312,7 +369,7 @@ export default function Shop() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full pl-8 pr-7 py-1.5 rounded-full bg-[#F5EFE4] border border-[#B89352]/35 focus:border-[#9E7B3E] focus:bg-[#FAF8F5] focus:outline-none text-xs text-[#1A1715] placeholder:text-[#8A7E72] shadow-[4px_6px_14px_rgba(26,23,21,0.1)] transition-all"
+                className="w-full pl-8 pr-7 py-1.5 rounded-full bg-[#F5EFE4] border border-[#B89352]/35 focus:border-[#9E7B3E] focus:bg-[#FAF8F5] focus:outline-none text-xs text-[#1A1715] placeholder:text-[#8A7E72] shadow-[6px_8px_18px_rgba(26,23,21,0.16)] transition-all"
               />
               {searchQuery && (
                 <button
@@ -331,8 +388,8 @@ export default function Shop() {
               onClick={() => setOnlyInStock((prev) => !prev)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-wider border transition-all duration-300 cursor-pointer ${
                 onlyInStock
-                  ? "bg-gradient-to-r from-[#9E7B3E] via-[#B89352] to-[#9E7B3E] text-white border-transparent shadow-[8px_10px_20px_rgba(158,123,62,0.35)]"
-                  : "bg-[#FAF8F5] text-[#4A423B] border-[#B89352]/40 shadow-[4px_6px_12px_rgba(26,23,21,0.1)] hover:border-[#9E7B3E]"
+                  ? "bg-gradient-to-r from-[#9E7B3E] via-[#B89352] to-[#9E7B3E] text-white border-transparent shadow-[10px_14px_26px_rgba(158,123,62,0.42)]"
+                  : "bg-[#FAF8F5] text-[#4A423B] border-[#B89352]/40 shadow-[6px_8px_16px_rgba(26,23,21,0.15)] hover:border-[#9E7B3E]"
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -367,7 +424,7 @@ export default function Shop() {
                   setOnlyInStock(false);
                   setSearchQuery("");
                 }}
-                className="px-6 py-3 bg-[#1A1715] text-[#D4B475] text-xs font-bold tracking-[0.18em] uppercase rounded-sm hover:bg-gradient-to-r hover:from-[#9E7B3E] hover:to-[#B89352] hover:text-white transition-all duration-300 cursor-pointer shadow-[8px_10px_20px_rgba(26,23,21,0.22)]"
+                className="px-6 py-3 bg-[#1A1715] text-[#D4B475] text-xs font-bold tracking-[0.18em] uppercase rounded-sm hover:bg-gradient-to-r hover:from-[#9E7B3E] hover:to-[#B89352] hover:text-white transition-all duration-300 cursor-pointer shadow-[10px_14px_26px_rgba(26,23,21,0.3)]"
               >
                 {t.emptyReset}
               </button>
@@ -376,7 +433,7 @@ export default function Shop() {
         ) : (
           <div
             key={`${selectedCategory}-${onlyInStock}-${region}`}
-            className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className="omar-product-grid relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch"
           >
             {filteredProducts.map((product, index) => (
               <div
@@ -387,7 +444,7 @@ export default function Shop() {
                     350
                   )}ms both`,
                 }}
-                className="omar-sunlit-card-shadow rounded-xl h-full"
+                className="omar-sunlit-card-shadow rounded-xl h-full flex flex-col bg-[#FAF8F5]"
               >
                 <ProductCard product={product} />
               </div>

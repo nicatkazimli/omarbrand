@@ -83,7 +83,7 @@ export default function About() {
           points: [
             "Bakı mərkəzi anbarından operativ çatdırılma",
             "Yerli bazara uyğunlaşdırılmış qiymət və xidmət siyasəti",
-            "Birbaşa Azərbaycan dəstək xətti (+994 51 356 28 38)",
+            "Birbaşa Azərbaycan dəstək xətti (0513562838)",
           ],
         },
         TR: {
@@ -96,7 +96,7 @@ export default function About() {
           points: [
             "İstanbul deposundan sürətli göndəriş və nəzarət",
             "Güclü tədarük və istehsal tərəfdaşlıq şəbəkəsi",
-            "Birbaşa Türkiyə dəstək xətti (+90 509 998 201)",
+            "Birbaşa Avropa dəstək xətti (+90 (582) 558 18 15)",
           ],
         },
         EU: {
@@ -110,6 +110,7 @@ export default function About() {
             "Avropa standartlarına uyğun keyfiyyət və sənədləşmə",
             "Beynəlxalq müştərilər üçün çoxvalyutalı sistem",
             "Qlobal tərəfdaşlıq və korporativ əməkdaşlıq açıqlığı",
+            "Birbaşa Avropa dəstək xətti (+90 (582) 558 18 15)",
           ],
         },
       },
@@ -185,7 +186,7 @@ export default function About() {
           points: [
             "Bakü merkez deposundan hızlı teslimat",
             "Yerel pazara uyumlu fiyat ve hizmet politikası",
-            "Doğrudan Azerbaycan destek hattı (+994 51 356 28 38)",
+            "Doğrudan Azerbaycan destek hattı (0513562838)",
           ],
         },
         TR: {
@@ -198,7 +199,7 @@ export default function About() {
           points: [
             "İstanbul deposundan hızlı gönderim ve kalite kontrol",
             "Güçlü tedarik ve üretim iş ortaklığı ağı",
-            "Doğrudan Türkiye destek hattı (+90 509 998 201)",
+            "Doğrudan Avrupa destek hattı (+90 (582) 558 18 15)",
           ],
         },
         EU: {
@@ -212,6 +213,7 @@ export default function About() {
             "Avrupa standartlarına uygun kalite ve süreç yönetimi",
             "Uluslararası müşteriler için çoklu para birimi altyapısı",
             "Küresel iş birliklerine açık kurumsal yapı",
+            "Doğrudan Avrupa destek hattı (+90 (582) 558 18 15)",
           ],
         },
       },
@@ -287,7 +289,7 @@ export default function About() {
           points: [
             "Fast dispatch from the Baku central hub",
             "Localized pricing and client service tailored to Azerbaijan",
-            "Direct Azerbaijan line (+994 51 356 28 38)",
+            "Direct Azerbaijan line (0513562838)",
           ],
         },
         TR: {
@@ -300,7 +302,7 @@ export default function About() {
           points: [
             "Rapid fulfillment and inspection from Istanbul",
             "Established sourcing and manufacturing partnerships",
-            "Direct Turkey line (+90 509 998 201)",
+            "Direct Europe support line (+90 (582) 558 18 15)",
           ],
         },
         EU: {
@@ -314,6 +316,7 @@ export default function About() {
             "European-aligned quality assurance and standards",
             "Multi-currency digital infrastructure for global clients",
             "Open framework for international brand partnerships",
+            "Direct Europe support line (+90 (582) 558 18 15)",
           ],
         },
       },

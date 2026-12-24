@@ -14,7 +14,7 @@ import { useCart } from "../../context/CartContext";
 import { useRegion } from "../../context/RegionContext";
 
 const WHATSAPP_NUMBERS = {
-  TR: "994509998201",
+  TR: "905825581815",
   AZ: "994513562838",
 };
 
@@ -29,7 +29,9 @@ const TRANSLATIONS = {
     shippingFree: "ÖDƏNİŞSİZ",
     subtotalLabel: "Ümumi Məbləğ",
     waTurkey: "Whatsappla Rəsmiləşdir • Türkiyə",
+    waTurkeyBadge: "Kapıda öde",
     waAzerbaijan: "Whatsappla Rəsmiləşdir • Azərbaycan",
+    waAzerbaijanBadge: "Qapıda ödə",
     orderSentTitle: "Sifariş Kartı Hazırlandı!",
     orderSentDesc:
       "Səbətdəki bütün məhsullar WhatsApp sifariş mesajına əlavə olundu.",
@@ -59,7 +61,9 @@ const TRANSLATIONS = {
     shippingFree: "ÜCRETSİZ",
     subtotalLabel: "Ara Toplam",
     waTurkey: "WhatsApp ile Onayla • Türkiye",
+    waTurkeyBadge: "Kapıda öde",
     waAzerbaijan: "WhatsApp ile Onayla • Azerbaycan",
+    waAzerbaijanBadge: "Qapıda ödə",
     orderSentTitle: "Sipariş Kartı Hazırlandı!",
     orderSentDesc:
       "Sepetteki tüm ürünler WhatsApp sipariş mesajına eklendi.",
@@ -68,7 +72,7 @@ const TRANSLATIONS = {
     cardTitle: "SİPARİŞ KARTI",
     distinctItems: "farklı ürün",
     waHeaderTR: "OMAR BRAND — YENİ SİPARİŞ (TÜRKİYE HATTI)",
-    waHeaderAZ: "OMAR BRAND — YENİ SİPARİŞ (AZERBAYCAN HATTI)",
+    waHeaderAZ: "OMAR BRAND — YENİ SİFARİŞ (AZERBAYCAN HATTI)",
     waRegion: "Bölge / Depo",
     waTotalPieces: "Toplam adet",
     waSize: "Beden",
@@ -89,7 +93,9 @@ const TRANSLATIONS = {
     shippingFree: "COMPLIMENTARY",
     subtotalLabel: "Estimated Total",
     waTurkey: "Order via WhatsApp • Turkey",
+    waTurkeyBadge: "Cash on delivery",
     waAzerbaijan: "Order via WhatsApp • Azerbaijan",
+    waAzerbaijanBadge: "Cash on delivery",
     orderSentTitle: "Order Card Prepared!",
     orderSentDesc:
       "All items in your bag have been formatted into your WhatsApp order.",
@@ -285,7 +291,7 @@ export default function CartDrawer() {
               </p>
               <span className="px-3 py-1 rounded-full bg-[#1A1715] text-[#D4B475] text-[11px] font-bold tracking-wider">
                 {lastOrderTarget === "TR"
-                  ? "Türkiye • +994 50 999 82 01"
+                  ? "Türkiye • +90 (582) 558 18 15"
                   : "Azərbaycan • +994 51 356 28 38"}
               </span>
             </div>
@@ -463,27 +469,45 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("TR")}
-                className="w-full py-3.5 px-4 bg-[#1A1715] text-[#FAF8F5] text-[11px] font-bold tracking-[0.15em] uppercase rounded-sm hover:bg-gradient-to-r hover:from-[#9E7B3E] hover:to-[#B89352] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2 shadow-md cursor-pointer border border-[#B89352]/40"
+                className="group relative w-full py-3 px-3.5 bg-gradient-to-r from-[#1A1715] via-[#26211D] to-[#1A1715] text-[#FAF8F5] rounded-lg hover:from-[#9E7B3E] hover:via-[#B89352] hover:to-[#8C6B32] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 shadow-[0_10px_24px_rgba(26,23,21,0.22)] cursor-pointer border border-[#D4B475]/55 overflow-hidden"
               >
-                <span className="flex items-center gap-2">
-                  <MessageCircle className="w-4 h-4 text-[#D4B475] shrink-0" />
-                  <span>{t.waTurkey}</span>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-8 h-8 rounded-md bg-[#D4B475]/15 border border-[#D4B475]/40 flex items-center justify-center shrink-0 group-hover:bg-white/15">
+                    <MessageCircle className="w-4 h-4 text-[#E6D5B8] group-hover:text-white" />
+                  </span>
+                  <span className="flex flex-col items-start text-left min-w-0">
+                    <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase leading-tight truncate w-full">
+                      {t.waTurkey}
+                    </span>
+                    <span className="text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#D4B475] group-hover:text-white/95 mt-0.5">
+                      {t.waTurkeyBadge}
+                    </span>
+                  </span>
                 </span>
-                <span className="text-[10px] text-[#D4B475] font-semibold">
-                  0509998201
+                <span className="px-2.5 py-1 rounded-md bg-[#D4B475]/15 border border-[#D4B475]/35 text-[10px] text-[#E6D5B8] group-hover:bg-white/15 group-hover:text-white font-semibold tracking-wide whitespace-nowrap shrink-0">
+                  +90 (582) 558 18 15
                 </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("AZ")}
-                className="w-full py-3.5 px-4 bg-gradient-to-r from-[#9E7B3E] to-[#B89352] text-white text-[11px] font-bold tracking-[0.15em] uppercase rounded-sm hover:from-[#8C6B32] hover:to-[#9E7B3E] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2 shadow-md cursor-pointer"
+                className="group relative w-full py-3 px-3.5 bg-gradient-to-r from-[#8C6B32] via-[#B89352] to-[#9E7B3E] text-white rounded-lg hover:from-[#1A1715] hover:via-[#26211D] hover:to-[#1A1715] active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 shadow-[0_10px_24px_rgba(158,123,62,0.28)] cursor-pointer border border-[#F3E2BE]/45 overflow-hidden"
               >
-                <span className="flex items-center gap-2">
-                  <MessageCircle className="w-4 h-4 text-white shrink-0" />
-                  <span>{t.waAzerbaijan}</span>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-8 h-8 rounded-md bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-4 h-4 text-white" />
+                  </span>
+                  <span className="flex flex-col items-start text-left min-w-0">
+                    <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase leading-tight truncate w-full">
+                      {t.waAzerbaijan}
+                    </span>
+                    <span className="text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#FFF3D6] mt-0.5">
+                      {t.waAzerbaijanBadge}
+                    </span>
+                  </span>
                 </span>
-                <span className="text-[10px] text-[#FAF8F5]/90 font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-black/20 border border-white/25 text-[10px] text-white font-semibold tracking-wide whitespace-nowrap shrink-0">
                   0513562838
                 </span>
               </button>

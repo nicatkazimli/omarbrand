@@ -576,7 +576,7 @@ export default function About() {
           </div>
 
           {/* Region Seçim Düymələri */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
             {["AZ", "TR", "EU"].map((code) => {
               const m = t.markets[code];
               if (!m) return null;
@@ -586,19 +586,19 @@ export default function About() {
                   key={code}
                   type="button"
                   onClick={() => setSelectedMarket(code)}
-                  className={`p-4 sm:p-5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
+                  className={`min-w-0 overflow-hidden p-4 sm:p-5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
                     active
                       ? "bg-gradient-to-r from-[#9E7B3E] to-[#B89352] text-white border-[#D4B475] shadow-lg scale-[1.01]"
                       : "bg-[#231F1C] text-[#E6D5B8] border-[#B89352]/30 hover:border-[#D4B475]/70"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase opacity-85">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold tracking-[0.18em] uppercase opacity-85 truncate">
                       {m.currency}
                     </span>
-                    <Building2 className="w-4 h-4 opacity-80" />
+                    <Building2 className="w-4 h-4 opacity-80 shrink-0" />
                   </div>
-                  <p className="font-luxury text-lg sm:text-2xl font-bold mt-1">
+                  <p className="font-luxury text-lg sm:text-xl lg:text-2xl font-bold mt-1 leading-snug break-words">
                     {m.name}
                   </p>
                 </button>

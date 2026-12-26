@@ -8,6 +8,7 @@ import {
   Layers,
   Award,
   Zap,
+  MessageCircle,
 } from "lucide-react";
 import { collectionProducts as products } from "../data/products";
 import { useRegion } from "../context/RegionContext";
@@ -15,6 +16,11 @@ import { useCart } from "../context/CartContext";
 
 const FALLBACK_IMG =
   "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85";
+
+const WHATSAPP_NUMBERS = {
+  TR: "905825581815",
+  AZ: "994513562838",
+};
 
 function useScrollReveal() {
   const containerRef = useRef(null);
@@ -58,7 +64,7 @@ function CollectionCard({
   addedId,
   index = 0,
 }) {
-  const { region, formatPrice, currentRegion } = useRegion();
+  const { region, formatPrice, getPrice, currentRegion } = useRegion();
   const [imgSrc, setImgSrc] = useState(item.image || FALLBACK_IMG);
 
   const hasSizes = Array.isArray(item.sizes) && item.sizes.length > 0;
@@ -75,6 +81,31 @@ function CollectionCard({
   const title = item.names?.[region] || item.names?.AZ || `Collection #${item.id}`;
   const description =
     item.descriptions?.[region] || item.descriptions?.AZ || "";
+
+  const handleDirectWhatsApp = (targetCountry) => {
+    const phone = WHATSAPP_NUMBERS[targetCountry];
+    const skuText = item.sku ? ` [${item.sku}]` : "";
+    const sizeText = chosenSize || item.sizes?.[0] || "-";
+    const priceVal = getPrice ? getPrice(item.prices) : "";
+    const priceText = priceVal ? `${currentRegion.currency}${priceVal}` : "";
+
+    const msg =
+      targetCountry === "TR"
+        ? `Merhaba, OMAR BRAND (Türkiye hattı) sipariş:\n• ${title}${skuText}\n• Beden: ${sizeText}\n• Fiyat: ${priceText}`
+        : `Salam, OMAR BRAND (Azərbaycan xətti) sifariş:\n• ${title}${skuText}\n• Ölçü: ${sizeText}\n• Qiymət: ${priceText}`;
+
+    window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  const trTitle = region === "TR" ? "ŞİMDİ AL • TÜRKİYE" : "İNDİ AL • TÜRKİYƏ";
+  const trBadge = region === "TR" ? "KAPIDA ÖDE" : "QAPIDA ÖDƏ";
+  const azTitle =
+    region === "TR" ? "ŞİMDİ AL • AZERBAYCAN" : "İNDİ AL • AZƏRBAYCAN";
+  const azBadge = region === "TR" ? "KAPIDA ÖDE" : "QAPIDA ÖDƏ";
 
   return (
     <article
@@ -166,6 +197,54 @@ function CollectionCard({
             </>
           )}
         </button>
+
+        <div className="grid grid-cols-1 gap-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => handleDirectWhatsApp("TR")}
+            className="omar-wa-btn-tr w-full py-2.5 px-3 text-[#FAF8F5] rounded-lg active:scale-[0.98] transition-all duration-300 flex items-center justify-between gap-2 cursor-pointer border border-[#E6D5B8]/65"
+          >
+            <span className="relative z-10 flex items-center gap-2 min-w-0">
+              <span className="omar-wa-icon-pulse w-7 h-7 rounded-md bg-[#D4B475]/20 border border-[#E6D5B8]/45 flex items-center justify-center shrink-0">
+                <MessageCircle className="w-3.5 h-3.5 text-[#FFF4D6]" />
+              </span>
+              <span className="flex flex-col items-start text-left min-w-0">
+                <span className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase leading-tight truncate w-full text-white">
+                  {trTitle}
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#E6D5B8] mt-0.5">
+                  {trBadge}
+                </span>
+              </span>
+            </span>
+            <span className="relative z-10 px-2 py-0.5 rounded bg-black/35 border border-[#E6D5B8]/35 text-[9px] text-[#FFF4D6] font-semibold whitespace-nowrap shrink-0">
+              +90 (582) 558 18 15
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleDirectWhatsApp("AZ")}
+            className="omar-wa-btn-az w-full py-2.5 px-3 text-white rounded-lg active:scale-[0.98] transition-all duration-300 flex items-center justify-between gap-2 cursor-pointer border border-[#FFF1CE]/60"
+          >
+            <span className="relative z-10 flex items-center gap-2 min-w-0">
+              <span className="omar-wa-icon-pulse w-7 h-7 rounded-md bg-white/15 border border-white/35 flex items-center justify-center shrink-0">
+                <MessageCircle className="w-3.5 h-3.5 text-white" />
+              </span>
+              <span className="flex flex-col items-start text-left min-w-0">
+                <span className="text-[10.5px] font-extrabold tracking-[0.14em] uppercase leading-tight truncate w-full text-white">
+                  {azTitle}
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#FFF3D6] mt-0.5">
+                  {azBadge}
+                </span>
+              </span>
+            </span>
+            <span className="relative z-10 px-2 py-0.5 rounded bg-black/30 border border-white/30 text-[9px] text-white font-semibold whitespace-nowrap shrink-0">
+              0513562838
+            </span>
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -347,6 +426,68 @@ export default function Collections() {
         @keyframes omarSunbeamDrift {
           0%, 100% { transform: skewX(-20deg) translate3d(0, 0, 0); opacity: 0.55; }
           50% { transform: skewX(-16deg) translate3d(28px, 8px, 0); opacity: 0.85; }
+        }
+        @keyframes omarWaWaveSweep {
+          0% {
+            transform: translateX(-145%) skewX(-24deg);
+          }
+          58%, 100% {
+            transform: translateX(280%) skewX(-24deg);
+          }
+        }
+        @keyframes omarWaPulseRing {
+          0%, 100% {
+            box-shadow: 0 0 0 0 rgba(212, 180, 117, 0.45);
+          }
+          50% {
+            box-shadow: 0 0 0 6px rgba(212, 180, 117, 0);
+          }
+        }
+        .omar-wa-btn-tr {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(120deg, #161311 0%, #2B231C 52%, #8C6B32 100%);
+          box-shadow:
+            0 10px 22px rgba(26, 23, 21, 0.24),
+            inset 0 1px 0 rgba(255, 244, 214, 0.28);
+        }
+        .omar-wa-btn-az {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(120deg, #7D5D28 0%, #B89352 48%, #1F1A16 100%);
+          box-shadow:
+            0 10px 22px rgba(158, 123, 62, 0.28),
+            inset 0 1px 0 rgba(255, 250, 235, 0.42);
+        }
+        .omar-wa-btn-tr::before,
+        .omar-wa-btn-az::before {
+          content: "";
+          position: absolute;
+          top: -20%;
+          left: 0;
+          width: 48%;
+          height: 140%;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 248, 226, 0.16) 25%,
+            rgba(255, 252, 240, 0.55) 50%,
+            rgba(212, 180, 117, 0.22) 75%,
+            transparent
+          );
+          animation: omarWaWaveSweep 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+          pointer-events: none;
+        }
+        .omar-wa-btn-az::before {
+          animation-delay: 1.55s;
+        }
+        .omar-wa-btn-tr:hover,
+        .omar-wa-btn-az:hover {
+          transform: translateY(-1.5px);
+          filter: brightness(1.08);
+        }
+        .omar-wa-icon-pulse {
+          animation: omarWaPulseRing 2.4s ease-in-out infinite;
         }
         .omar-marquee-track {
           display: flex;

@@ -2,27 +2,21 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { useRegion } from "./RegionContext";
 
 const CartContext = createContext();
+const CART_STORAGE_KEY = "verno_menswear_cart";
 
 export function CartProvider({ children }) {
   const { region, getPrice } = useRegion();
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem("verno_menswear_cart");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [cartItems, setCartItems] = useState([]);
 
   useEffect(() => {
     try {
-      localStorage.setItem("verno_menswear_cart", JSON.stringify(cartItems));
+      localStorage.removeItem(CART_STORAGE_KEY);
     } catch {
       // storage ignore
     }
-  }, [cartItems]);
+  }, []);
 
   const addToCart = (product, size = "M") => {
     const maxStock = product.stock?.[region] ?? 0;
@@ -82,7 +76,14 @@ export function CartProvider({ children }) {
     );
   };
 
-  const clearCart = () => setCartItems([]);
+  const clearCart = () => {
+    setCartItems([]);
+    try {
+      localStorage.removeItem(CART_STORAGE_KEY);
+    } catch {
+      // storage ignore
+    }
+  };
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 

@@ -115,6 +115,12 @@ export default function Hero() {
     EN: "GO TO SHOP",
   };
 
+  const setsBtnText = {
+    AZ: "DƏSTLƏRƏ KEÇ",
+    TR: "SETLERE GİT",
+    EN: "GO TO SETS",
+  };
+
   const currentStats = stats[region] || stats.AZ;
   const currentItem = HERO_RACK_ITEMS[activeIndex] || HERO_RACK_ITEMS[0];
 
@@ -155,6 +161,14 @@ export default function Hero() {
           0%, 100% { transform: translate3d(0px, 0px, 0px) rotate(2deg); }
           50% { transform: translate3d(-5px, -6px, 0px) rotate(3.6deg); }
         }
+        @keyframes omarSetsSheen {
+          0% { transform: translateX(-140%) skewX(-20deg); }
+          60%, 100% { transform: translateX(260%) skewX(-20deg); }
+        }
+        @keyframes omarArrowPulse {
+          0%, 100% { transform: translateX(0px); }
+          50% { transform: translateX(4px); }
+        }
         .omar-rack-hanger-sway {
           transform-origin: top center;
           animation: omarRackSway 4s ease-in-out infinite;
@@ -173,6 +187,48 @@ export default function Hero() {
         }
         .omar-stack-float-d {
           animation: omarStackDriftD 7.6s ease-in-out infinite;
+        }
+        .omar-sets-cta {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(120deg, #1A1715 0%, #2C241D 52%, #8C6B32 100%);
+          box-shadow:
+            0 14px 30px rgba(26, 23, 21, 0.24),
+            0 0 0 1px rgba(212, 180, 117, 0.55),
+            inset 0 1px 0 rgba(255, 244, 214, 0.35);
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                      box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                      filter 0.3s ease;
+        }
+        .omar-sets-cta::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 45%;
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 244, 214, 0.35),
+            transparent
+          );
+          animation: omarSetsSheen 3.6s ease-in-out infinite;
+          pointer-events: none;
+        }
+        .omar-sets-cta:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 20px 38px rgba(158, 123, 62, 0.36),
+            0 0 0 1px rgba(243, 226, 190, 0.85),
+            inset 0 1px 0 rgba(255, 248, 230, 0.55);
+          filter: brightness(1.06);
+        }
+        .omar-sets-cta:active {
+          transform: scale(0.98);
+        }
+        .omar-arrow-nudge {
+          animation: omarArrowPulse 1.8s ease-in-out infinite;
         }
         /* Yalnız sol kənarın qoparılmış oboy/kağız kənarı kimi kəsilməsi (şəkil tam kəskin qalır) */
         .omar-left-torn-edge {
@@ -229,21 +285,19 @@ export default function Hero() {
               {currentRegion.ui.heroDesc}
             </p>
 
-            {/* Düymələr Qrupu */}
-            <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-              <Link
-                to="/shop"
-                className="group inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#1A1715] text-[#FAF8F5] text-xs font-semibold tracking-[0.16em] uppercase rounded-sm border border-[#1A1715] hover:bg-[#9E7B3E] hover:border-[#9E7B3E] active:scale-[0.98] transition-all duration-300 shadow-[0_10px_25px_rgba(26,23,21,0.18)]"
-              >
-                <span>{currentRegion.ui.shopNow}</span>
-                <ArrowRight className="w-4 h-4 text-[#D4B475] group-hover:text-white group-hover:translate-x-1 transition-all" />
-              </Link>
-
+            {/* Kapsul Dəstlər CTA Düyməsi */}
+            <div className="w-full sm:w-auto flex items-center">
               <Link
                 to="/collections"
-                className="inline-flex items-center justify-center px-7 py-4 bg-[#FAF8F5]/75 backdrop-blur-xs text-[#1A1715] text-xs font-semibold tracking-[0.16em] uppercase rounded-sm border border-[#B89352]/60 hover:bg-[#B89352]/15 hover:border-[#9E7B3E] active:scale-[0.98] transition-all duration-300"
+                className="omar-sets-cta group relative inline-flex items-center justify-between sm:justify-center gap-4 px-8 py-4 w-full sm:w-auto text-[#FAF8F5] text-xs font-bold tracking-[0.2em] uppercase rounded-md"
               >
-                {currentRegion.ui.exploreCollections}
+                <span className="relative z-10 flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#E6D5B8] shadow-[0_0_10px_#E6D5B8]" />
+                  <span>{setsBtnText[region] || setsBtnText.AZ}</span>
+                </span>
+                <span className="relative z-10 w-7 h-7 rounded-full bg-[#FAF8F5]/12 border border-[#E6D5B8]/45 flex items-center justify-center group-hover:bg-[#E6D5B8] group-hover:text-[#1A1715] transition-all duration-300">
+                  <ArrowRight className="omar-arrow-nudge w-4 h-4 text-[#E6D5B8] group-hover:text-[#1A1715] group-hover:translate-x-0.5 transition-all" />
+                </span>
               </Link>
             </div>
 

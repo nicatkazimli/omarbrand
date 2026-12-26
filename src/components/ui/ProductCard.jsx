@@ -17,6 +17,27 @@ const WHATSAPP_NUMBERS = {
   AZ: "994513562838",
 };
 
+const WA_BUTTON_LABELS = {
+  TR: {
+    trTitle: "ŞİMDİ AL • TÜRKİYE",
+    trBadge: "KAPIDA ÖDE",
+    azTitle: "ŞİMDİ AL • AZERBAYCAN",
+    azBadge: "KAPIDA ÖDE",
+  },
+  EN: {
+    trTitle: "BUY NOW • TURKEY",
+    trBadge: "CASH ON DELIVERY",
+    azTitle: "BUY NOW • AZERBAIJAN",
+    azBadge: "CASH ON DELIVERY",
+  },
+  AZ: {
+    trTitle: "İNDİ AL • TÜRKİYƏ",
+    trBadge: "QAPIDA ÖDƏ",
+    azTitle: "İNDİ AL • AZƏRBAYCAN",
+    azBadge: "QAPIDA ÖDƏ",
+  },
+};
+
 export default function ProductCard({ product }) {
   const { region, currentRegion, formatPrice, getPrice } = useRegion();
   const { addToCart } = useCart();
@@ -56,7 +77,11 @@ export default function ProductCard({ product }) {
 
     const msg =
       targetCountry === "TR"
-        ? `Merhaba, OMAR BRAND (Türkiye hattı) sipariş:\n• ${name}${skuText}\n• Beden: ${sizeText}\n• Fiyat: ${priceText}`
+        ? region === "EN"
+          ? `Hello, OMAR BRAND (Turkey line) order:\n• ${name}${skuText}\n• Size: ${sizeText}\n• Price: ${priceText}`
+          : `Merhaba, OMAR BRAND (Türkiye hattı) sipariş:\n• ${name}${skuText}\n• Beden: ${sizeText}\n• Fiyat: ${priceText}`
+        : region === "EN"
+        ? `Hello, OMAR BRAND (Azerbaijan line) order:\n• ${name}${skuText}\n• Size: ${sizeText}\n• Price: ${priceText}`
         : `Salam, OMAR BRAND (Azərbaycan xətti) sifariş:\n• ${name}${skuText}\n• Ölçü: ${sizeText}\n• Qiymət: ${priceText}`;
 
     window.open(
@@ -66,11 +91,8 @@ export default function ProductCard({ product }) {
     );
   };
 
-  const trTitle = region === "TR" ? "ŞİMDİ AL • TÜRKİYE" : "İNDİ AL • TÜRKİYƏ";
-  const trBadge = region === "TR" ? "KAPIDA ÖDE" : "QAPIDA ÖDƏ";
-  const azTitle =
-    region === "TR" ? "ŞİMDİ AL • AZERBAYCAN" : "İNDİ AL • AZƏRBAYCAN";
-  const azBadge = region === "TR" ? "KAPIDA ÖDE" : "QAPIDA ÖDƏ";
+  const { trTitle, trBadge, azTitle, azBadge } =
+    WA_BUTTON_LABELS[region] || WA_BUTTON_LABELS.AZ;
 
   return (
     <article className="group relative flex flex-col rounded-xl bg-gradient-to-b from-[#FAF8F5] to-[#F3ECE0] border border-[#B89352]/30 overflow-hidden shadow-[0_10px_30px_rgba(26,23,21,0.07)] hover:shadow-[0_22px_50px_rgba(158,123,62,0.22)] hover:-translate-y-1.5 transition-all duration-500">

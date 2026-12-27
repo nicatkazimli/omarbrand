@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
   X,
   Plus,
@@ -125,6 +125,8 @@ const TRANSLATIONS = {
     streetPlaceholder: "Ünvan (küçə, ev, mənzil)",
     postalPlaceholder: "Poçt indeksi (vacib deyil)",
     cityPlaceholder: "Şəhər / rayon",
+    requiredField: "Bu xananı doldurun",
+    requiredMessage: "Zəhmət olmasa məlumatlarınızı qeyd edin",
     paymentTitle: "Ödəniş",
     paymentSubtitle: "Ödəniş qapıda, kuryerə nağd və ya kartla edilir.",
     paymentCod: "Qapıda ödəniş (nağd / kart)",
@@ -182,6 +184,8 @@ const TRANSLATIONS = {
     streetPlaceholder: "Adres (sokak, bina, daire)",
     postalPlaceholder: "Posta kodu (isteğe bağlı)",
     cityPlaceholder: "Şehir / ilçe",
+    requiredField: "Bu alanı doldurun",
+    requiredMessage: "Lütfen bilgilerinizi giriniz",
     paymentTitle: "Ödeme",
     paymentSubtitle: "Ödeme kapıda, kuryeye nakit veya kartla yapılır.",
     paymentCod: "Kapıda ödeme (nakit / kart)",
@@ -239,6 +243,8 @@ const TRANSLATIONS = {
     streetPlaceholder: "Address (street, building, apt)",
     postalPlaceholder: "Postal code (optional)",
     cityPlaceholder: "City / district",
+    requiredField: "Please fill in this field",
+    requiredMessage: "Please enter your details",
     paymentTitle: "Payment",
     paymentSubtitle: "Pay the courier on delivery by cash or card.",
     paymentCod: "Cash / card on delivery",
@@ -293,6 +299,13 @@ export default function CartDrawer() {
   const [streetAddress, setStreetAddress] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [cityDistrict, setCityDistrict] = useState("");
+  const [showErrors, setShowErrors] = useState(false);
+  const addressRef = useRef(null);
+
+  // Poçt indeksi məcburi deyil
+  const isFormValid = [firstName, lastName, streetAddress, cityDistrict].every(
+    (value) => value.trim()
+  );
 
   const t = TRANSLATIONS[region] || TRANSLATIONS.EN;
 
@@ -340,6 +353,18 @@ export default function CartDrawer() {
 
   const getLocalizedName = (item) =>
     item.names?.[region] || item.names?.AZ || item.names?.EN || t.defaultProduct;
+
+  const inputClass = (value) =>
+    `omar-checkout-input${
+      showErrors && !value.trim() ? " omar-input-error" : ""
+    }`;
+
+  const fieldError = (value) =>
+    showErrors && !value.trim() ? (
+      <p className="text-[10px] text-red-600 font-semibold mt-1">
+        {t.requiredField}
+      </p>
+    ) : null;
 
   const buildWhatsAppMessage = (targetCountry) => {
     const currency = currentRegion.currency;
@@ -395,6 +420,15 @@ export default function CartDrawer() {
   const handleWhatsAppCheckout = (targetCountry) => {
     if (cartItems.length === 0) return;
 
+    if (!isFormValid) {
+      setShowErrors(true);
+      addressRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
     const phone = WHATSAPP_NUMBERS[targetCountry];
     const message = buildWhatsAppMessage(targetCountry);
     const encodedText = encodeURIComponent(message);
@@ -410,6 +444,7 @@ export default function CartDrawer() {
       setStreetAddress("");
       setPostalCode("");
       setCityDistrict("");
+      setShowErrors(false);
       setLastOrderTarget(null);
       setIsCartOpen(false);
     }, 2200);
@@ -524,6 +559,10 @@ export default function CartDrawer() {
           outline: none;
           border-color: #9E7B3E;
           box-shadow: 0 0 0 3px rgba(184, 147, 82, 0.18);
+        }
+        .omar-checkout-input.omar-input-error {
+          border-color: #DC2626;
+          box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
         }
       `}</style>
 
@@ -770,11 +809,23 @@ export default function CartDrawer() {
               })}
 
               {/* 3. Çatdırılma ünvanı (Axtarışlı tam ölkə seçimi + Ad/Soyad/Ünvan/Poçt/Şəhər) */}
-              <div className="rounded-xl bg-[#FAF8F5] border border-[#B89352]/38 p-3.5 sm:p-4 space-y-2.5 shadow-2xs">
+              <div
+                ref={addressRef}
+                className="rounded-xl bg-[#FAF8F5] border border-[#B89352]/38 p-3.5 sm:p-4 space-y-2.5 shadow-2xs"
+              >
                 <div className="flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#1A1715]">
                   <MapPin className="w-4 h-4 text-[#9E7B3E] shrink-0" />
                   <span>{t.addressTitle}</span>
                 </div>
+
+                {showErrors && !isFormValid && (
+                  <p
+                    role="alert"
+                    className="text-[11px] font-bold text-red-600 border-b border-red-600 pb-1.5"
+                  >
+                    {t.requiredMessage}
+                  </p>
+                )}
 
                 {/* Axtarışlı Ölkə Seçimi */}
                 <div className="relative">
@@ -854,45 +905,59 @@ export default function CartDrawer() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="text"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    placeholder={t.firstNamePlaceholder}
-                    className="omar-checkout-input"
-                  />
-                  <input
-                    type="text"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    placeholder={t.lastNamePlaceholder}
-                    className="omar-checkout-input"
-                  />
+                  <div>
+                    <input
+                      type="text"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      placeholder={t.firstNamePlaceholder}
+                      className={inputClass(firstName)}
+                    />
+                    {fieldError(firstName)}
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      placeholder={t.lastNamePlaceholder}
+                      className={inputClass(lastName)}
+                    />
+                    {fieldError(lastName)}
+                  </div>
                 </div>
 
-                <input
-                  type="text"
-                  value={streetAddress}
-                  onChange={(e) => setStreetAddress(e.target.value)}
-                  placeholder={t.streetPlaceholder}
-                  className="omar-checkout-input"
-                />
+                <div>
+                  <input
+                    type="text"
+                    value={streetAddress}
+                    onChange={(e) => setStreetAddress(e.target.value)}
+                    placeholder={t.streetPlaceholder}
+                    className={inputClass(streetAddress)}
+                  />
+                  {fieldError(streetAddress)}
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="text"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder={t.postalPlaceholder}
-                    className="omar-checkout-input"
-                  />
-                  <input
-                    type="text"
-                    value={cityDistrict}
-                    onChange={(e) => setCityDistrict(e.target.value)}
-                    placeholder={t.cityPlaceholder}
-                    className="omar-checkout-input"
-                  />
+                  <div>
+                    <input
+                      type="text"
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
+                      placeholder={t.postalPlaceholder}
+                      className="omar-checkout-input"
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      value={cityDistrict}
+                      onChange={(e) => setCityDistrict(e.target.value)}
+                      placeholder={t.cityPlaceholder}
+                      className={inputClass(cityDistrict)}
+                    />
+                    {fieldError(cityDistrict)}
+                  </div>
                 </div>
               </div>
 
@@ -947,11 +1012,20 @@ export default function CartDrawer() {
               </span>
             </div>
 
+            {!isFormValid && (
+              <p className="text-[11px] font-bold text-red-600 text-center">
+                {t.requiredMessage}
+              </p>
+            )}
+
             <div className="grid grid-cols-1 gap-2">
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("TR")}
-                className="omar-wa-btn-tr group w-full py-3 px-3.5 text-[#FAF8F5] rounded-lg active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 cursor-pointer border border-[#D4B475]/55"
+                aria-disabled={!isFormValid}
+                className={`omar-wa-btn-tr group w-full py-3 px-3.5 text-[#FAF8F5] rounded-lg active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 border border-[#D4B475]/55 ${
+                  isFormValid ? "cursor-pointer" : "opacity-50 cursor-not-allowed"
+                }`}
               >
                 <span className="relative z-10 flex items-center gap-2.5 min-w-0">
                   <span className="omar-wa-icon-pulse w-8 h-8 rounded-md bg-[#D4B475]/15 border border-[#D4B475]/40 flex items-center justify-center shrink-0">
@@ -974,7 +1048,10 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={() => handleWhatsAppCheckout("AZ")}
-                className="omar-wa-btn-az group w-full py-3 px-3.5 text-white rounded-lg active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 cursor-pointer border border-[#F3E2BE]/45"
+                aria-disabled={!isFormValid}
+                className={`omar-wa-btn-az group w-full py-3 px-3.5 text-white rounded-lg active:scale-[0.99] transition-all duration-300 flex items-center justify-between gap-2.5 border border-[#F3E2BE]/45 ${
+                  isFormValid ? "cursor-pointer" : "opacity-50 cursor-not-allowed"
+                }`}
               >
                 <span className="relative z-10 flex items-center gap-2.5 min-w-0">
                   <span className="omar-wa-icon-pulse w-8 h-8 rounded-md bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
